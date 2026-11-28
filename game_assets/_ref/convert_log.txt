@@ -1,0 +1,52 @@
+﻿== bear.svg
+C:\Users\Amit.Kar\Documents\Rive\game_assets\art\bear.svg: radial gradient "nose" is stretched or skewed, but Rive radials are circles; it is approximated
+C:\Users\Amit.Kar\Documents\Rive\game_assets\art\bear.svg: radial gradient "tan" is stretched or skewed, but Rive radials are circles; it is approximated
+C:\Users\Amit.Kar\Documents\Rive\game_assets\art\bear.svg: radial gradient "fur" is stretched or skewed, but Rive radials are circles; it is approximated
+C:\Users\Amit.Kar\Documents\Rive\game_assets\art\bear.svg: radial gradient "furD" is stretched or skewed, but Rive radials are circles; it is approximated
+wrote art\bear.rml
+== bird.svg
+wrote art\bird.rml
+== cloud.svg
+wrote art\cloud.rml
+== forest_front.svg
+C:\Users\Amit.Kar\Documents\Rive\game_assets\art\forest_front.svg: radial gradient "p" is stretched or skewed, but Rive radials are circles; it is approximated
+wrote art\forest_front.rml
+== forest_hills.svg
+wrote art\forest_hills.rml
+== forest_sky.svg
+wrote art\forest_sky.rml
+== forest_trees.svg
+wrote art\forest_trees.rml
+== fox.svg
+C:\Users\Amit.Kar\Documents\Rive\game_assets\art\fox.svg: radial gradient "fur" is stretched or skewed, but Rive radials are circles; it is approximated
+wrote art\fox.rml
+== jungle_back.svg
+wrote art\jungle_back.rml
+== jungle_front.svg
+wrote art\jungle_front.rml
+== jungle_mid.svg
+wrote art\jungle_mid.rml
+== monkey.svg
+C:\Users\Amit.Kar\Documents\Rive\game_assets\art\monkey.svg: radial gradient "skin" is stretched or skewed, but Rive radials are circles; it is approximated
+C:\Users\Amit.Kar\Documents\Rive\game_assets\art\monkey.svg: radial gradient "fur" is stretched or skewed, but Rive radials are circles; it is approximated
+wrote art\monkey.rml
+== night_front.svg
+C:\Users\Amit.Kar\Documents\Rive\game_assets\art\night_front.svg: radial gradient "mush" is stretched or skewed, but Rive radials are circles; it is approximated
+wrote art\night_front.rml
+== night_sky.svg
+wrote art\night_sky.rml
+== night_trees.svg
+wrote art\night_trees.rml
+== robot_arm.svg
+wrote art\robot_arm.rml
+== robot_arm_inhaler.svg
+C:\Users\Amit.Kar\Documents\Rive\game_assets\art\robot_arm_inhaler.svg: radial gradient "mask" is stretched or skewed, but Rive radials are circles; it is approximated
+wrote art\robot_arm_inhaler.rml
+== robot_head.svg
+C:\Users\Amit.Kar\Documents\Rive\game_assets\art\robot_head.svg: radial gradient "eye" is stretched or skewed, but Rive radials are circles; it is approximated
+C:\Users\Amit.Kar\Documents\Rive\game_assets\art\robot_head.svg: radial gradient "head" is stretched or skewed, but Rive radials are circles; it is approximated
+wrote art\robot_head.rml
+== robot_torso.svg
+wrote art\robot_torso.rml
+== sun.svg
+wrote art\sun.rml

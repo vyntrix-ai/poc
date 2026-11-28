@@ -1,0 +1,92 @@
+<Rive version="1" kind="fragment">
+    <Artboard isComponent="true" x="1800" y="520" width="140" height="90" name="bird" id="0:406">
+        <Shape x="105" y="34.8462" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <CubicDetachedVertex x="-27" y="19.1538" outRotation="-1.14103" outDistance="35.201"/>
+                <CubicDetachedVertex x="27" y="-24.8462" inRotation="-3.01724" inDistance="21.4994" outRotation="2.49809" outDistance="20"/>
+                <CubicDetachedVertex x="-13" y="25.1538" inRotation="-1.10715" inDistance="23.8514"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <LinearGradient startX="-27" startY="-25.1538" endX="-27" endY="25.1538" name="Gradient">
+                    <GradientStop colorValue="FF4FC3F7" position="0"/>
+                    <GradientStop colorValue="FF0277BD" position="1"/>
+                </LinearGradient>
+            </Fill>
+            <Stroke thickness="3" join="round" name="Stroke">
+                <SolidColor colorValue="FF01406B" name="Color"/>
+            </Stroke>
+        </Shape>
+        <Shape x="45" y="53" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="2.8" height="2.8" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="46" y="54" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="8" height="8" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0A1B2A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="28" y="58" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="8" y="-4"/>
+                <StraightVertex x="-8" y="0"/>
+                <StraightVertex x="8" y="4"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFA726" name="Color"/>
+            </Fill>
+            <Stroke thickness="2" name="Stroke">
+                <SolidColor colorValue="FFE65100" name="Color"/>
+            </Stroke>
+        </Shape>
+        <Shape x="72" y="66" name="ellipse">
+            <Ellipse originX="0.5" originY="0.5" width="48" height="18" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFE1F5FE" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="72" y="60" name="ellipse">
+            <Ellipse originX="0.5" originY="0.5" width="76" height="36" name="Path"/>
+            <Fill name="Fill">
+                <LinearGradient startX="-38" startY="-18" endX="-38" endY="18" name="Gradient">
+                    <GradientStop colorValue="FF4FC3F7" position="0"/>
+                    <GradientStop colorValue="FF0277BD" position="1"/>
+                </LinearGradient>
+            </Fill>
+            <Stroke thickness="3" name="Stroke">
+                <SolidColor colorValue="FF01406B" name="Color"/>
+            </Stroke>
+        </Shape>
+        <Shape x="119" y="56" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-15" y="2"/>
+                <StraightVertex x="15" y="-10"/>
+                <StraightVertex x="9" y="10"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0277BD" name="Color"/>
+            </Fill>
+            <Stroke thickness="3" join="round" name="Stroke">
+                <SolidColor colorValue="FF01406B" name="Color"/>
+            </Stroke>
+        </Shape>
+        <Shape x="39" y="35.64" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <CubicDetachedVertex x="31" y="16.36" outRotation="-2.16922" outDistance="35.5027"/>
+                <CubicDetachedVertex x="-31" y="-21.64" inRotation="-0.185348" inDistance="21.7051" outRotation="0.628796" outDistance="18.1353"/>
+                <CubicDetachedVertex x="13" y="22.36" inRotation="-2.23677" inDistance="23.7393"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <LinearGradient startX="-31" startY="-22.36" endX="-31" endY="22.36" name="Gradient">
+                    <GradientStop colorValue="FF4FC3F7" position="0"/>
+                    <GradientStop colorValue="FF0277BD" position="1"/>
+                </LinearGradient>
+            </Fill>
+            <Stroke thickness="3" join="round" name="Stroke">
+                <SolidColor colorValue="FF01406B" name="Color"/>
+            </Stroke>
+        </Shape>
+    </Artboard>
+</Rive>

@@ -1,0 +1,26 @@
+[17:21:00.260] rive  deferred replay: inline
+[17:21:00.266] rive  compiling 21 markup files as one document: art/bear.rml, art/bird.rml, art/cloud.rml, art/forest_front.rml, art/forest_hills.rml, art/forest_sky.rml, art/forest_trees.rml, art/fox.rml, art/jungle_back.rml, art/jungle_front.rml, art/jungle_mid.rml, art/monkey.rml, art/night_front.rml, art/night_sky.rml, art/night_trees.rml, art/robot_arm.rml, art/robot_arm_inhaler.rml, art/robot_head.rml, art/robot_torso.rml, art/sun.rml, scene.rml
+[17:21:00.551] rive  built (7212470 bytes, 290ms, 0 errors, 0 warnings)
+[17:21:00.570] rive  showing Game [1/21]
+[17:21:00.570] rive  viewport 1600x900 @1x
+[17:21:00.570] rive  a command is its flag without the dashes, one per line:
+[17:21:00.570] rive    advance <N|Ns|Nms>          step animation time
+[17:21:00.570] rive    wait-net                    step until fetches and decodes land
+[17:21:00.570] rive    pointer <spec>              a mouse gesture
+[17:21:00.570] rive    touch <spec>                a finger gesture
+[17:21:00.570] rive    key <spec>                  a key event
+[17:21:00.570] rive    text <text>                 type text into what holds focus
+[17:21:00.570] rive    gamepad <spec>              a gamepad event
+[17:21:00.570] rive    data <path>=<value>         write a view model property
+[17:21:00.570] rive    semantic-action <type@lbl>  an accessibility action
+[17:21:00.570] rive    screenshot [path]           write a png
+[17:21:00.570] rive    semantics [path]            write the accessibility tree
+[17:21:00.570] rive    data-dump [path]            write the view model state
+[17:21:00.570] rive    viewport <WxH>              lay the artboard out at a size
+[17:21:00.570] rive    artboard [name]             switch artboard, or list them
+[17:21:00.570] rive    fit [mode]                  set the fit, or report it
+[17:21:00.570] rive    reload                      rebuild the project and load it
+[17:21:00.570] rive    quit                        end the run
+[17:21:00.570] rive    help, ?                     this list
+[17:21:00.570] rive  blank lines and # comments are skipped; every command answers ok or err on stdout
+ok help

@@ -1,0 +1,2 @@
+[23:03:57.173] rive  compiling 22 markup files as one document: art/bear.rml, art/bird.rml, art/cloud.rml, art/forest_front.rml, art/forest_hills.rml, art/forest_sky.rml, art/forest_trees.rml, art/fox.rml, art/jungle_back.rml, art/jungle_front.rml, art/jungle_mid.rml, art/monkey.rml, art/night_front.rml, art/night_sky.rml, art/night_trees.rml, art/robot_arm.rml, art/robot_arm_inhaler.rml, art/robot_head.rml, art/robot_torso.rml, art/sun.rml, scene.rml, story.rml
+[23:03:57.451] rive  verified (0 bytes, 284ms, 0 errors, 0 warnings)

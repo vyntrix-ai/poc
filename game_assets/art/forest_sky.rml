@@ -1,0 +1,14 @@
+<Rive version="1" kind="fragment">
+    <Artboard isComponent="true" x="1800" y="1970" width="1600" height="900" name="forest_sky" id="0:410">
+        <Shape x="800" y="450" name="rect">
+            <Rectangle originX="0.5" originY="0.5" width="1600" height="900" name="Path"/>
+            <Fill name="Fill">
+                <LinearGradient startX="-800" startY="-450" endX="-800" endY="450" name="Gradient">
+                    <GradientStop colorValue="FF2F8FDB" position="0"/>
+                    <GradientStop colorValue="FF8FD3F7" position="0.6"/>
+                    <GradientStop colorValue="FFE6F7FD" position="1"/>
+                </LinearGradient>
+            </Fill>
+        </Shape>
+    </Artboard>
+</Rive>

@@ -1,0 +1,5 @@
+name: rafi_story
+main: Story
+logs:
+  file: build/rive.log
+  problems: build/problems.log

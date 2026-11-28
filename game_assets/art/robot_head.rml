@@ -1,0 +1,234 @@
+<Rive version="1" kind="fragment">
+    <Artboard isComponent="true" x="1800" y="10170" width="260" height="260" name="robot_head" id="0:422">
+        <Shape x="130" y="193" name="path">
+            <PointsPath name="Path">
+                <CubicDetachedVertex x="-22" y="-5" outRotation="0.737815" outDistance="19.8214"/>
+                <CubicDetachedVertex x="22" y="-5" inRotation="2.40378" inDistance="19.8214"/>
+            </PointsPath>
+            <Stroke thickness="6" cap="round" name="Stroke">
+                <SolidColor colorValue="FF5A1212" name="Color"/>
+            </Stroke>
+        </Shape>
+        <Shape x="188" y="186" opacity="0.8" name="ellipse">
+            <Ellipse originX="0.5" originY="0.5" width="28" height="18" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFF8A80" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="72" y="186" opacity="0.8" name="ellipse">
+            <Ellipse originX="0.5" originY="0.5" width="28" height="18" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFF8A80" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="171" y="161" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="5" height="5" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="107" y="161" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="5" height="5" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="160" y="144" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="12" height="12" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="96" y="144" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="12" height="12" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="166" y="154" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="14" height="14" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0A1B2A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="102" y="154" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="14" height="14" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0A1B2A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="166" y="152" name="ellipse">
+            <Ellipse originX="0.5" originY="0.5" width="30" height="36" name="Path"/>
+            <Fill name="Fill">
+                <RadialGradient startX="-3" startY="-5.39999" endX="18" endY="-5.39999" name="Gradient">
+                    <GradientStop colorValue="FF4FC3F7" position="0"/>
+                    <GradientStop colorValue="FF0277BD" position="0.6"/>
+                    <GradientStop colorValue="FF01325A" position="1"/>
+                </RadialGradient>
+            </Fill>
+        </Shape>
+        <Shape x="102" y="152" name="ellipse">
+            <Ellipse originX="0.5" originY="0.5" width="30" height="36" name="Path"/>
+            <Fill name="Fill">
+                <RadialGradient startX="-3" startY="-5.39999" endX="18" endY="-5.39999" name="Gradient">
+                    <GradientStop colorValue="FF4FC3F7" position="0"/>
+                    <GradientStop colorValue="FF0277BD" position="0.6"/>
+                    <GradientStop colorValue="FF01325A" position="1"/>
+                </RadialGradient>
+            </Fill>
+        </Shape>
+        <Shape x="162" y="148" name="ellipse">
+            <Ellipse originX="0.5" originY="0.5" width="48" height="56" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+            <Stroke thickness="4" name="Stroke">
+                <SolidColor colorValue="FF3B1010" name="Color"/>
+            </Stroke>
+        </Shape>
+        <Shape x="98" y="148" name="ellipse">
+            <Ellipse originX="0.5" originY="0.5" width="48" height="56" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+            <Stroke thickness="4" name="Stroke">
+                <SolidColor colorValue="FF3B1010" name="Color"/>
+            </Stroke>
+        </Shape>
+        <Shape x="130" y="159" name="rect">
+            <Rectangle originX="0.5" originY="0.5" width="156" height="110" cornerRadiusTL="48" name="Path"/>
+            <Fill name="Fill">
+                <LinearGradient startX="-78" startY="-55" endX="-78" endY="55" name="Gradient">
+                    <GradientStop colorValue="FFFFE3DC" position="0"/>
+                    <GradientStop colorValue="FFFFC4B8" position="1"/>
+                </LinearGradient>
+            </Fill>
+            <Stroke thickness="5" name="Stroke">
+                <SolidColor colorValue="FF5A1212" name="Color"/>
+            </Stroke>
+        </Shape>
+        <Shape x="93" y="81" name="path">
+            <PointsPath name="Path">
+                <CubicDetachedVertex x="-31" y="11" outRotation="-0.694738" outDistance="20.8273"/>
+                <CubicDetachedVertex x="31" y="-11" inRotation="3.08901" inDistance="25.3684"/>
+            </PointsPath>
+            <Stroke thickness="10" cap="round" name="Stroke">
+                <SolidColor colorValue="99FFFFFF" name="Color"/>
+            </Stroke>
+        </Shape>
+        <Shape x="130" y="146" name="rect">
+            <Rectangle originX="0.5" originY="0.5" width="204" height="172" cornerRadiusTL="70" name="Path"/>
+            <Fill name="Fill">
+                <RadialGradient startX="-30.6" startY="-34.4" endX="142.8" endY="-34.4" name="Gradient">
+                    <GradientStop colorValue="FFFF8A7A" position="0"/>
+                    <GradientStop colorValue="FFE53935" position="0.55"/>
+                    <GradientStop colorValue="FF9E1B1B" position="1"/>
+                </RadialGradient>
+            </Fill>
+            <Stroke thickness="7" name="Stroke">
+                <SolidColor colorValue="FF5A1212" name="Color"/>
+            </Stroke>
+        </Shape>
+        <Shape x="237" y="148" name="rect">
+            <Rectangle originX="0.5" originY="0.5" width="30" height="60" cornerRadiusTL="12" name="Path"/>
+            <Fill name="Fill">
+                <LinearGradient startX="-15" startY="-30" endX="15" endY="-30" name="Gradient">
+                    <GradientStop colorValue="FF6E7A85" position="0"/>
+                    <GradientStop colorValue="FFD5DCE2" position="0.4"/>
+                    <GradientStop colorValue="FF5B666F" position="1"/>
+                </LinearGradient>
+            </Fill>
+            <Stroke thickness="5" name="Stroke">
+                <SolidColor colorValue="FF3E4851" name="Color"/>
+            </Stroke>
+        </Shape>
+        <Shape x="23" y="148" name="rect">
+            <Rectangle originX="0.5" originY="0.5" width="30" height="60" cornerRadiusTL="12" name="Path"/>
+            <Fill name="Fill">
+                <LinearGradient startX="-15" startY="-30" endX="15" endY="-30" name="Gradient">
+                    <GradientStop colorValue="FF6E7A85" position="0"/>
+                    <GradientStop colorValue="FFD5DCE2" position="0.4"/>
+                    <GradientStop colorValue="FF5B666F" position="1"/>
+                </LinearGradient>
+            </Fill>
+            <Stroke thickness="5" name="Stroke">
+                <SolidColor colorValue="FF3E4851" name="Color"/>
+            </Stroke>
+        </Shape>
+        <Shape x="130" y="239" name="rect">
+            <Rectangle originX="0.5" originY="0.5" width="60" height="34" cornerRadiusTL="8" name="Path"/>
+            <Fill name="Fill">
+                <LinearGradient startX="-30" startY="-17" endX="30" endY="-17" name="Gradient">
+                    <GradientStop colorValue="FF6E7A85" position="0"/>
+                    <GradientStop colorValue="FFD5DCE2" position="0.4"/>
+                    <GradientStop colorValue="FF5B666F" position="1"/>
+                </LinearGradient>
+            </Fill>
+            <Stroke thickness="5" name="Stroke">
+                <SolidColor colorValue="FF3E4851" name="Color"/>
+            </Stroke>
+        </Shape>
+        <Shape x="188" y="18" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="18" height="18" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFD600" name="Color"/>
+            </Fill>
+            <Stroke thickness="3" name="Stroke">
+                <SolidColor colorValue="FF8D6E00" name="Color"/>
+            </Stroke>
+        </Shape>
+        <Shape x="72" y="18" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="18" height="18" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFD600" name="Color"/>
+            </Fill>
+            <Stroke thickness="3" name="Stroke">
+                <SolidColor colorValue="FF8D6E00" name="Color"/>
+            </Stroke>
+        </Shape>
+        <Shape x="188" y="18" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="44" height="44" name="Path"/>
+            <Fill name="Fill">
+                <RadialGradient startX="0" startY="0" endX="22" endY="0" name="Gradient">
+                    <GradientStop colorValue="FFFFFDE7" position="0"/>
+                    <GradientStop colorValue="FFFFEB3B" position="0.45"/>
+                    <GradientStop colorValue="00FFC107" position="1"/>
+                </RadialGradient>
+            </Fill>
+        </Shape>
+        <Shape x="72" y="18" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="44" height="44" name="Path"/>
+            <Fill name="Fill">
+                <RadialGradient startX="0" startY="0" endX="22" endY="0" name="Gradient">
+                    <GradientStop colorValue="FFFFFDE7" position="0"/>
+                    <GradientStop colorValue="FFFFEB3B" position="0.45"/>
+                    <GradientStop colorValue="00FFC107" position="1"/>
+                </RadialGradient>
+            </Fill>
+        </Shape>
+        <Shape x="177" y="46" name="path">
+            <PointsPath name="Path">
+                <StraightVertex x="-9" y="24"/>
+                <StraightVertex x="9" y="-24"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF000000" name="Color"/>
+            </Fill>
+            <Stroke thickness="7" cap="round" name="Stroke">
+                <SolidColor colorValue="FF4E5A63" name="Color"/>
+            </Stroke>
+        </Shape>
+        <Shape x="83" y="46" name="path">
+            <PointsPath name="Path">
+                <StraightVertex x="9" y="24"/>
+                <StraightVertex x="-9" y="-24"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF000000" name="Color"/>
+            </Fill>
+            <Stroke thickness="7" cap="round" name="Stroke">
+                <SolidColor colorValue="FF4E5A63" name="Color"/>
+            </Stroke>
+        </Shape>
+    </Artboard>
+</Rive>

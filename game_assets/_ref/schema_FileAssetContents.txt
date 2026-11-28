@@ -1,0 +1,10 @@
+FileAssetContents  (typeKey 106)
+
+own properties:
+  bytes                              Bytes        key 212
+      Byte data of the file.
+  signature                          Bytes        key 911
+      Signature data of the file.
+
+2 properties.  A = animatable, B = bindable, D = derived (computed, not authored -- bind to it, do not set it).
+Editor-only properties are hidden; --all shows them.

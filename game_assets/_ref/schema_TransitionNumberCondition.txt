@@ -1,0 +1,17 @@
+﻿TransitionNumberCondition  (typeKey 70)
+extends TransitionValueCondition > TransitionInputCondition > TransitionCondition > ArtboardProvider
+
+own properties:
+  value                              double       key 157     = 0
+
+inherited from TransitionValueCondition:
+  opValue                            uint8        key 156     = equal
+      Integer representation of the StateMachineOp enum.
+      accepts: equal (0), notEqual (1), lessThanOrEqual (2), greaterThanOrEqual (3), lessThan (4), greaterThan (5)
+
+inherited from TransitionInputCondition:
+  inputId                            Id           key 155
+      Id of the StateMachineInput referenced.
+
+3 properties.  A = animatable, B = bindable, D = derived (computed, not authored -- bind to it, do not set it).
+Editor-only properties are hidden; --all shows them.

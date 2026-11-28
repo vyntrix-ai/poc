@@ -1,0 +1,6 @@
+Signed in as amitk-KCBD8 (amit.kar@mindteck.com)
+[23:15:59.195] rive  compiling 22 markup files as one document: art/bear.rml, art/bird.rml, art/cloud.rml, art/forest_front.rml, art/forest_hills.rml, art/forest_sky.rml, art/forest_trees.rml, art/fox.rml, art/jungle_back.rml, art/jungle_front.rml, art/jungle_mid.rml, art/monkey.rml, art/night_front.rml, art/night_sky.rml, art/night_trees.rml, art/robot_arm.rml, art/robot_arm_inhaler.rml, art/robot_head.rml, art/robot_torso.rml, art/sun.rml, scene.rml, story.rml
+[23:16:00.619] rive  no scripts to sign, writing unsigned riv
+[23:16:00.869] rive  watermarked: poc is on a plan with the Rive splash screen. Upgrade to publish without it: https://rive.app/pricing?utm_source=cli&utm_medium=watermark&utm_campaign=cli-upgrade
+[23:16:00.882] rive  published build/game_assets.riv (8221506 bytes, 1694ms, 0 errors, 0 warnings)
+.\build\game_assets.riv

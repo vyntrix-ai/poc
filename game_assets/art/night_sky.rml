@@ -1,0 +1,779 @@
+<Rive version="1" kind="fragment">
+    <Artboard isComponent="true" x="1800" y="7430" width="1600" height="900" name="night_sky" id="0:418">
+        <Shape x="113" y="570" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-30" y="70"/>
+                <StraightVertex x="0" y="-70"/>
+                <StraightVertex x="30" y="70"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0E1B33" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="918" y="565.5" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-30" y="74.5"/>
+                <StraightVertex x="0" y="-74.5"/>
+                <StraightVertex x="30" y="74.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0E1B33" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1364" y="599.5" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-30" y="40.5"/>
+                <StraightVertex x="0" y="-40.5"/>
+                <StraightVertex x="30" y="40.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0E1B33" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1092" y="572" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-30" y="68"/>
+                <StraightVertex x="0" y="-68"/>
+                <StraightVertex x="30" y="68"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0E1B33" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1044" y="592.5" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-30" y="47.5"/>
+                <StraightVertex x="0" y="-47.5"/>
+                <StraightVertex x="30" y="47.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0E1B33" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="763" y="571.5" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-30" y="68.5"/>
+                <StraightVertex x="0" y="-68.5"/>
+                <StraightVertex x="30" y="68.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0E1B33" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="395" y="562.5" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-30" y="77.5"/>
+                <StraightVertex x="0" y="-77.5"/>
+                <StraightVertex x="30" y="77.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0E1B33" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1022" y="565" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-30" y="75"/>
+                <StraightVertex x="0" y="-75"/>
+                <StraightVertex x="30" y="75"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0E1B33" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="787" y="593" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-30" y="47"/>
+                <StraightVertex x="0" y="-47"/>
+                <StraightVertex x="30" y="47"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0E1B33" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="879" y="587.5" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-30" y="52.5"/>
+                <StraightVertex x="0" y="-52.5"/>
+                <StraightVertex x="30" y="52.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0E1B33" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="63" y="572.5" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-30" y="67.5"/>
+                <StraightVertex x="0" y="-67.5"/>
+                <StraightVertex x="30" y="67.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0E1B33" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1154" y="570.5" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-30" y="69.5"/>
+                <StraightVertex x="0" y="-69.5"/>
+                <StraightVertex x="30" y="69.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0E1B33" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="250" y="589" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-30" y="51"/>
+                <StraightVertex x="0" y="-51"/>
+                <StraightVertex x="30" y="51"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0E1B33" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1537" y="562.5" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-30" y="77.5"/>
+                <StraightVertex x="0" y="-77.5"/>
+                <StraightVertex x="30" y="77.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0E1B33" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="154" y="593.5" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-30" y="46.5"/>
+                <StraightVertex x="0" y="-46.5"/>
+                <StraightVertex x="30" y="46.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0E1B33" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="992" y="599.5" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-30" y="40.5"/>
+                <StraightVertex x="0" y="-40.5"/>
+                <StraightVertex x="30" y="40.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0E1B33" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="927" y="589.5" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-30" y="50.5"/>
+                <StraightVertex x="0" y="-50.5"/>
+                <StraightVertex x="30" y="50.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0E1B33" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1587" y="598.5" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-30" y="41.5"/>
+                <StraightVertex x="0" y="-41.5"/>
+                <StraightVertex x="30" y="41.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0E1B33" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="949" y="588" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-30" y="52"/>
+                <StraightVertex x="0" y="-52"/>
+                <StraightVertex x="30" y="52"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0E1B33" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="643" y="576.5" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-30" y="63.5"/>
+                <StraightVertex x="0" y="-63.5"/>
+                <StraightVertex x="30" y="63.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0E1B33" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="741" y="561" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-30" y="79"/>
+                <StraightVertex x="0" y="-79"/>
+                <StraightVertex x="30" y="79"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0E1B33" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1414" y="589" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-30" y="51"/>
+                <StraightVertex x="0" y="-51"/>
+                <StraightVertex x="30" y="51"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0E1B33" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="96" y="569.5" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-30" y="70.5"/>
+                <StraightVertex x="0" y="-70.5"/>
+                <StraightVertex x="30" y="70.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0E1B33" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1133" y="583.5" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-30" y="56.5"/>
+                <StraightVertex x="0" y="-56.5"/>
+                <StraightVertex x="30" y="56.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0E1B33" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="263" y="598.5" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-30" y="41.5"/>
+                <StraightVertex x="0" y="-41.5"/>
+                <StraightVertex x="30" y="41.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0E1B33" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="857" y="600" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-30" y="40"/>
+                <StraightVertex x="0" y="-40"/>
+                <StraightVertex x="30" y="40"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0E1B33" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="822" y="582.5" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-30" y="57.5"/>
+                <StraightVertex x="0" y="-57.5"/>
+                <StraightVertex x="30" y="57.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0E1B33" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1230" y="577" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-30" y="63"/>
+                <StraightVertex x="0" y="-63"/>
+                <StraightVertex x="30" y="63"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0E1B33" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1318" y="578.5" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-30" y="61.5"/>
+                <StraightVertex x="0" y="-61.5"/>
+                <StraightVertex x="30" y="61.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0E1B33" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1152" y="566.5" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-30" y="73.5"/>
+                <StraightVertex x="0" y="-73.5"/>
+                <StraightVertex x="30" y="73.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF0E1B33" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="800" y="729.721" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-800" y="170.279"/>
+                <CubicDetachedVertex x="-800" y="-129.721" outRotation="-0.256708" outDistance="110.28"/>
+                <CubicDetachedVertex x="-480" y="-129.721" inRotation="-2.88488" inDistance="110.28" outRotation="-0.227255" outDistance="109.482"/>
+                <CubicDetachedVertex x="-160" y="-116.721" inRotation="-2.83871" inDistance="111.754" outRotation="-0.325496" outDistance="112.578"/>
+                <CubicDetachedVertex x="160" y="-127.721" inRotation="-2.87905" inDistance="110.452" outRotation="-0.473598" outDistance="119.859"/>
+                <CubicDetachedVertex x="480" y="-133.721" inRotation="-2.69814" inDistance="118.088" outRotation="-0.453598" outDistance="118.667"/>
+                <CubicDetachedVertex x="800" y="-119.721" inRotation="-2.61976" inDistance="123.043"/>
+                <StraightVertex x="800" y="170.279"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF13233F" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1205" y="170" opacity="0.6" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="18" height="18" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFE0D9A0" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1160" y="135" opacity="0.6" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="24" height="24" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFE0D9A0" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1180" y="150" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="140" height="140" name="Path"/>
+            <Fill name="Fill">
+                <RadialGradient startX="-14" startY="-21" endX="84" endY="-21" name="Gradient">
+                    <GradientStop colorValue="FFFFFDF0" position="0"/>
+                    <GradientStop colorValue="FFE8E2B0" position="1"/>
+                </RadialGradient>
+            </Fill>
+        </Shape>
+        <Shape x="1180" y="150" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="340" height="340" name="Path"/>
+            <Fill name="Fill">
+                <RadialGradient startX="0" startY="0" endX="170" endY="0" name="Gradient">
+                    <GradientStop colorValue="99FFF9C4" position="0"/>
+                    <GradientStop colorValue="00FFF9C4" position="1"/>
+                </RadialGradient>
+            </Fill>
+        </Shape>
+        <Shape x="272" y="93" opacity="0.89" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="5" height="5" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="321" y="391" opacity="0.97" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="6" height="6" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="858" y="419" opacity="0.68" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="5" height="5" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="695" y="300" opacity="0.89" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="5" height="5" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="617" y="97" opacity="0.73" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="5" height="5" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1120" y="382" opacity="0.73" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="3" height="3" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="570" y="419" opacity="0.81" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="3" height="3" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="765" y="0" opacity="0.64" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="5" height="5" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="778" y="73" opacity="0.54" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="4" height="4" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1122" y="36" opacity="0.68" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="6" height="6" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="226" y="324" opacity="0.69" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="4" height="4" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="463" y="169" opacity="0.94" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="3" height="3" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1404" y="184" opacity="0.99" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="3" height="3" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1201" y="451" opacity="0.53" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="4" height="4" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1586" y="277" opacity="0.52" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="3" height="3" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1189" y="430" opacity="0.77" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="5" height="5" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1473" y="426" opacity="0.77" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="4" height="4" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="741" y="488" opacity="0.81" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="5" height="5" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1061" y="145" opacity="0.52" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="4" height="4" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="353" y="460" opacity="0.97" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="5" height="5" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="707" y="418" opacity="0.95" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="5" height="5" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1024" y="365" opacity="0.56" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="5" height="5" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="513" y="333" opacity="0.68" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="5" height="5" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1189" y="11" opacity="0.73" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="6" height="6" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1414" y="300" opacity="0.79" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="5" height="5" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="744" y="287" opacity="0.56" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="6" height="6" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1586" y="364" opacity="0.86" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="3" height="3" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1122" y="514" opacity="0.44" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="5" height="5" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="368" y="91" opacity="0.56" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="6" height="6" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1089" y="183" opacity="0.92" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="6" height="6" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="962" y="413" opacity="0.47" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="4" height="4" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1410" y="325" opacity="0.56" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="6" height="6" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="928" y="173" opacity="0.98" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="6" height="6" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="305" y="60" opacity="0.58" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="6" height="6" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="847" y="109" opacity="0.66" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="4" height="4" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="424" y="133" opacity="0.78" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="4" height="4" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1307" y="33" opacity="0.6" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="6" height="6" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="863" y="149" opacity="0.99" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="3" height="3" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1516" y="352" opacity="0.67" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="5" height="5" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="99" y="82" opacity="0.42" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="6" height="6" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1476" y="316" opacity="0.5" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="6" height="6" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="627" y="181" opacity="0.78" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="3" height="3" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1438" y="94" opacity="0.81" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="5" height="5" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="742" y="151" opacity="0.57" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="5" height="5" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="186" y="213" opacity="0.71" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="5" height="5" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1599" y="376" opacity="0.42" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="5" height="5" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="513" y="473" opacity="0.75" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="3" height="3" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="946" y="352" opacity="0.94" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="5" height="5" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1277" y="201" opacity="0.85" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="3" height="3" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="18" y="463" opacity="0.82" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="3" height="3" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="857" y="374" opacity="0.75" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="6" height="6" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="732" y="413" opacity="0.73" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="3" height="3" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="116" y="262" opacity="0.97" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="3" height="3" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="378" y="492" opacity="0.82" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="6" height="6" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="727" y="313" opacity="0.82" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="6" height="6" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1235" y="3" opacity="0.44" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="5" height="5" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="540" y="66" opacity="0.58" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="5" height="5" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="739" y="424" opacity="0.96" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="4" height="4" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1414" y="201" opacity="0.58" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="6" height="6" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="407" y="209" opacity="0.96" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="4" height="4" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="339" y="170" opacity="0.59" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="5" height="5" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="3" y="5" opacity="0.86" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="4" height="4" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="147" y="142" opacity="0.48" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="6" height="6" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1568" y="398" opacity="0.86" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="4" height="4" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="835" y="286" opacity="0.95" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="4" height="4" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1175" y="255" opacity="0.84" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="3" height="3" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="960" y="252" opacity="0.73" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="6" height="6" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="510" y="53" opacity="0.47" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="4" height="4" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1515" y="29" opacity="0.87" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="6" height="6" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1275" y="261" opacity="0.88" name="circle">
+            <Ellipse originX="0.5" originY="0.5" width="5" height="5" name="Path"/>
+            <Fill name="Fill">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="800" y="450" name="rect">
+            <Rectangle originX="0.5" originY="0.5" width="1600" height="900" name="Path"/>
+            <Fill name="Fill">
+                <LinearGradient startX="-800" startY="-450" endX="-800" endY="450" name="Gradient">
+                    <GradientStop colorValue="FF070E26" position="0"/>
+                    <GradientStop colorValue="FF16285A" position="0.55"/>
+                    <GradientStop colorValue="FF344C86" position="1"/>
+                </LinearGradient>
+            </Fill>
+        </Shape>
+    </Artboard>
+</Rive>

@@ -1,0 +1,14 @@
+[17:20:54.979] rive  deferred replay: inline
+[17:20:54.984] rive  compiling 21 markup files as one document: art/bear.rml, art/bird.rml, art/cloud.rml, art/forest_front.rml, art/forest_hills.rml, art/forest_sky.rml, art/forest_trees.rml, art/fox.rml, art/jungle_back.rml, art/jungle_front.rml, art/jungle_mid.rml, art/monkey.rml, art/night_front.rml, art/night_sky.rml, art/night_trees.rml, art/robot_arm.rml, art/robot_arm_inhaler.rml, art/robot_head.rml, art/robot_torso.rml, art/sun.rml, scene.rml
+[17:20:55.248] rive  built (7212470 bytes, 269ms, 0 errors, 0 warnings)
+[17:20:55.255] rive  showing Game [1/21]
+[17:20:55.256] rive  viewport 1600x900 @1x
+[17:20:55.256] rive  event onSceneReady
+[17:20:57.393] rive  wrote _ref\shot_t0.png
+[17:20:57.650] rive  deferred replay: inline
+[17:20:57.666] rive  compiling 21 markup files as one document: art/bear.rml, art/bird.rml, art/cloud.rml, art/forest_front.rml, art/forest_hills.rml, art/forest_sky.rml, art/forest_trees.rml, art/fox.rml, art/jungle_back.rml, art/jungle_front.rml, art/jungle_mid.rml, art/monkey.rml, art/night_front.rml, art/night_sky.rml, art/night_trees.rml, art/robot_arm.rml, art/robot_arm_inhaler.rml, art/robot_head.rml, art/robot_torso.rml, art/sun.rml, scene.rml
+[17:20:57.959] rive  built (7212470 bytes, 308ms, 0 errors, 0 warnings)
+[17:20:57.966] rive  showing Game [1/21]
+[17:20:57.966] rive  viewport 1600x900 @1x
+[17:20:57.966] rive  event onSceneReady
+[17:21:00.012] rive  wrote _ref\shot_t300.png

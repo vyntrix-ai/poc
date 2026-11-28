@@ -1,0 +1,1247 @@
+<Rive version="1" kind="fragment">
+    <!--
+      Rafi Tone - Robot & Friends (POC v2: illustrated art + parallax)
+      Art lives in art/*.rml as component artboards (converted from art/*.svg).
+      GameSM inputs (unchanged): scene 1..3, breathStage 0..4, breathCount 0..5 (kept for the app; stars removed),
+      idle (bool), success (trigger), noise (trigger).
+      Events: onSceneReady, onSuccessDone, onFailureDone.
+    -->
+    <Artboard defaultStateMachineId="0:4" styleId="0:3" width="1600" height="900" name="Game" id="0:2">
+        <LayoutComponentStyle name="Artboard Style" id="0:3"/>
+
+        <Fill name="Background">
+            <SolidColor colorValue="FF000000" name="Color"/>
+        </Fill>
+
+        <Event name="onSceneReady" id="0:11"/>
+        <Event name="onSuccessDone" id="0:12"/>
+        <Event name="onFailureDone" id="0:13"/>
+
+        <!-- ===== Vignette: darkens the edges for depth ===== -->
+        <Shape x="800" y="450" name="Vignette" id="0:700">
+            <Rectangle width="1600" height="900" name="Path"/>
+            <Fill name="Fill"><RadialGradient startX="0" startY="0" endX="980" endY="0" name="G"><GradientStop colorValue="00000000" position="0.55"/><GradientStop colorValue="66000000" position="1"/></RadialGradient></Fill>
+        </Shape>
+
+        <!-- ===== NEAR plane: characters + ground, moved together by the camera ===== -->
+        <Node x="800" y="900" name="CamNear" id="0:701">
+        <Node x="-800" y="-900" name="CamNearInner" id="0:702">
+
+        <!-- ===== Night fireflies (front) ===== -->
+        <Node opacity="0" name="NightFX" id="0:155">
+            <Shape x="300" y="600" name="Firefly1" id="0:600">
+                <Ellipse width="22" height="22" name="Path"/>
+                <Fill name="Glow"><RadialGradient startX="0" startY="0" endX="11" endY="0" name="G"><GradientStop colorValue="FFFFFF8D" position="0"/><GradientStop colorValue="00FFEB3B" position="1"/></RadialGradient></Fill>
+            </Shape>
+            <Shape x="520" y="520" name="Firefly2" id="0:601">
+                <Ellipse width="18" height="18" name="Path"/>
+                <Fill name="Glow"><RadialGradient startX="0" startY="0" endX="9" endY="0" name="G"><GradientStop colorValue="FFFFFF8D" position="0"/><GradientStop colorValue="00FFEB3B" position="1"/></RadialGradient></Fill>
+            </Shape>
+            <Shape x="900" y="580" name="Firefly3" id="0:602">
+                <Ellipse width="20" height="20" name="Path"/>
+                <Fill name="Glow"><RadialGradient startX="0" startY="0" endX="10" endY="0" name="G"><GradientStop colorValue="FFFFFF8D" position="0"/><GradientStop colorValue="00FFEB3B" position="1"/></RadialGradient></Fill>
+            </Shape>
+            <Shape x="1050" y="450" name="Firefly4" id="0:603">
+                <Ellipse width="16" height="16" name="Path"/>
+                <Fill name="Glow"><RadialGradient startX="0" startY="0" endX="8" endY="0" name="G"><GradientStop colorValue="FFFFFF8D" position="0"/><GradientStop colorValue="00FFEB3B" position="1"/></RadialGradient></Fill>
+            </Shape>
+            <Shape x="1450" y="620" name="Firefly5" id="0:604">
+                <Ellipse width="22" height="22" name="Path"/>
+                <Fill name="Glow"><RadialGradient startX="0" startY="0" endX="11" endY="0" name="G"><GradientStop colorValue="FFFFFF8D" position="0"/><GradientStop colorValue="00FFEB3B" position="1"/></RadialGradient></Fill>
+            </Shape>
+            <Shape x="180" y="420" name="Firefly6" id="0:605">
+                <Ellipse width="16" height="16" name="Path"/>
+                <Fill name="Glow"><RadialGradient startX="0" startY="0" endX="8" endY="0" name="G"><GradientStop colorValue="FFFFFF8D" position="0"/><GradientStop colorValue="00FFEB3B" position="1"/></RadialGradient></Fill>
+            </Shape>
+        </Node>
+
+        <!-- ===== Animals (one mover; scene picks which is visible) ===== -->
+        <Node x="700" y="790" name="AnimalMove" id="0:110">
+            <Node name="AnimalBob" id="0:115">
+                <!-- forest: Panda -->
+                <Node name="Bear" id="0:111">
+                    <Node name="BearReact" id="0:112">
+                        <Node scaleX="1.5" scaleY="1.5" name="PandaSprite" id="0:833">
+                            <Solo activeComponentId="0:850" name="PandaClips" id="0:835">
+                                <Image assetId="0:810" originX="0" originY="0" x="-106.5" y="-230" name="idle" id="0:850"/>
+                                <Image assetId="0:811" originX="0" originY="0" x="-106.5" y="-230" name="curious" id="0:851"/>
+                                <Image assetId="0:812" originX="0" originY="0" x="-106.5" y="-230" name="excited" id="0:852"/>
+                                <Image assetId="0:813" originX="0" originY="0" x="-106.5" y="-230" name="walk" id="0:853"/>
+                                <Image assetId="0:814" originX="0" originY="0" x="-106.5" y="-230" name="pounce" id="0:854"/>
+                                <Image assetId="0:1005" originX="0" originY="0" x="-106.5" y="-230" name="panic" id="0:888"/>
+                                <Node name="runaway" id="0:866">
+                                    <Image assetId="0:807" originX="0" originY="0" x="-91" y="-203" name="runaway img" id="0:863"/>
+                                    <Shape name="RunawayWindow" id="0:867"><Rectangle originX="0" originY="0" x="-91" y="-203" width="182" height="203" name="Path"/></Shape>
+                                    <ClippingShape sourceId="0:867" name="Clip"/>
+                                </Node>
+                            </Solo>
+                            <Shape name="PandaWindow" id="0:834">
+                                <Rectangle originX="0" originY="0" x="-106.5" y="-230" width="213" height="230" name="Path"/>
+                            </Shape>
+                            <ClippingShape sourceId="0:834" name="Clip"/>
+                        </Node>
+                    </Node>
+                </Node>
+                <!-- jungle: Deer -->
+                <Node opacity="0" name="Monkey" id="0:120">
+                    <Node name="MonkeyReact" id="0:121">
+                        <Node scaleX="1.5" scaleY="1.5" name="DeerSprite" id="0:870">
+                            <Solo activeComponentId="0:873" name="DeerClips" id="0:872">
+                                <Image assetId="0:821" scaleX="2" scaleY="2" originX="0" originY="0" x="-157" y="-300" name="idle" id="0:873"/>
+                                <Image assetId="0:822" scaleX="2" scaleY="2" originX="0" originY="0" x="-157" y="-300" name="curious" id="0:874"/>
+                                <Image assetId="0:823" scaleX="2" scaleY="2" originX="0" originY="0" x="-157" y="-300" name="excited" id="0:875"/>
+                                <Image assetId="0:824" scaleX="2" scaleY="2" originX="0" originY="0" x="-157" y="-300" name="gallop" id="0:876"/>
+                                <Image assetId="0:825" scaleX="2" scaleY="2" originX="0" originY="0" x="-157" y="-300" name="pounce" id="0:877"/>
+                                <Image assetId="0:826" scaleX="2" scaleY="2" originX="0" originY="0" x="-157" y="-300" name="walk" id="0:878"/>
+                                <Image assetId="0:1007" scaleX="2" scaleY="2" originX="0" originY="0" x="-157" y="-300" name="panic" id="0:890"/>
+                                <Node name="runaway" id="0:886">
+                                    <Image assetId="0:809" scaleX="2" scaleY="2" originX="0" originY="0" x="-108" y="-218" name="runaway img" id="0:865"/>
+                                    <Shape name="RunawayWindow" id="0:887"><Rectangle originX="0" originY="0" x="-108" y="-218" width="216" height="218" name="Path"/></Shape>
+                                    <ClippingShape sourceId="0:887" name="Clip"/>
+                                </Node>
+                            </Solo>
+                            <Shape name="DeerWindow" id="0:871">
+                                <Rectangle originX="0" originY="0" x="-157" y="-300" width="314" height="300" name="Path"/>
+                            </Shape>
+                            <ClippingShape sourceId="0:871" name="Clip"/>
+                        </Node>
+                    </Node>
+                </Node>
+                <!-- night: Fox -->
+                <Node opacity="0" name="Fox" id="0:130">
+                    <Node name="FoxReact" id="0:131">
+                        <Node scaleX="1.5" scaleY="1.5" name="FoxSprite" id="0:836">
+                            <Solo activeComponentId="0:855" name="FoxClips" id="0:838">
+                                <Image assetId="0:815" scaleX="2" scaleY="2" originX="0" originY="0" x="-126" y="-230" name="idle" id="0:855"/>
+                                <Image assetId="0:816" scaleX="2" scaleY="2" originX="0" originY="0" x="-126" y="-230" name="curious" id="0:856"/>
+                                <Image assetId="0:817" scaleX="2" scaleY="2" originX="0" originY="0" x="-126" y="-230" name="excited" id="0:857"/>
+                                <Image assetId="0:818" scaleX="2" scaleY="2" originX="0" originY="0" x="-126" y="-230" name="gallop" id="0:858"/>
+                                <Image assetId="0:819" scaleX="2" scaleY="2" originX="0" originY="0" x="-126" y="-230" name="pounce" id="0:859"/>
+                                <Image assetId="0:820" scaleX="2" scaleY="2" originX="0" originY="0" x="-126" y="-230" name="walk" id="0:860"/>
+                                <Image assetId="0:1006" scaleX="2" scaleY="2" originX="0" originY="0" x="-126" y="-230" name="panic" id="0:889"/>
+                                <Node name="runaway" id="0:868">
+                                    <Image assetId="0:808" originX="0" originY="0" x="-90.5" y="-195" name="runaway img" id="0:864"/>
+                                    <Shape name="RunawayWindow" id="0:869"><Rectangle originX="0" originY="0" x="-90.5" y="-195" width="181" height="195" name="Path"/></Shape>
+                                    <ClippingShape sourceId="0:869" name="Clip"/>
+                                </Node>
+                            </Solo>
+                            <Shape name="FoxWindow" id="0:837">
+                                <Rectangle originX="0" originY="0" x="-126" y="-230" width="252" height="230" name="Path"/>
+                            </Shape>
+                            <ClippingShape sourceId="0:837" name="Clip"/>
+                        </Node>
+                    </Node>
+                </Node>
+            </Node>
+            <Shape x="0" y="-6" name="AnimalShadow" id="0:116">
+                <Ellipse width="320" height="52" name="Path"/>
+                <Fill fillRule="clockwise" name="Shadow"><SolidColor colorValue="59000000" name="C"/><Feather strength="14" name="F"/></Fill>
+            </Shape>
+        </Node>
+
+        <!-- ===== Rafi Robot (3D sprite) ===== -->
+        <Node x="1250" y="790" name="Robot" id="0:140">
+            <Node name="RobotJump" id="0:141">
+                <Node name="RobotBob" id="0:142">
+                    <Node x="-180" y="-380" opacity="0" name="Puff" id="0:149">
+                        <Shape name="P1"><Ellipse width="46" height="36" name="Path"/><Fill name="Fill"><SolidColor colorValue="DDFFFFFF" name="C"/></Fill></Shape>
+                        <Shape x="-34" y="-14" name="P2"><Ellipse width="36" height="30" name="Path"/><Fill name="Fill"><SolidColor colorValue="DDFFFFFF" name="C"/></Fill></Shape>
+                        <Shape x="-60" y="4" name="P3"><Ellipse width="26" height="22" name="Path"/><Fill name="Fill"><SolidColor colorValue="DDFFFFFF" name="C"/></Fill></Shape>
+                    </Node>
+                    <Node x="-40" y="-272" opacity="0" name="WhistleFX" id="0:1050">
+                        <Shape x="-30" y="-40" opacity="0" name="Note1" id="0:1054">
+                            <Ellipse width="16" height="12" name="Head"/>
+                            <Rectangle originX="0" originY="1" x="6" y="0" width="3.5" height="28" name="Stem"/>
+                            <Fill name="Fill"><SolidColor colorValue="FFFFF176" name="C"/></Fill>
+                        </Shape>
+                        <Shape x="-10" y="-30" opacity="0" name="Note2" id="0:1055">
+                            <Ellipse width="14" height="11" name="Head"/>
+                            <Rectangle originX="0" originY="1" x="5" y="0" width="3" height="24" name="Stem"/>
+                            <Fill name="Fill"><SolidColor colorValue="FFB3E5FC" name="C"/></Fill>
+                        </Shape>
+                        <Shape name="Wave1" id="0:1051"><Ellipse width="60" height="60" name="Path"/><Stroke thickness="5" name="S"><SolidColor colorValue="DDFFFFFF" name="C"/></Stroke></Shape>
+                        <Shape name="Wave2" id="0:1052"><Ellipse width="60" height="60" name="Path"/><Stroke thickness="5" name="S"><SolidColor colorValue="DDFFFFFF" name="C"/></Stroke></Shape>
+                        <Shape name="Wave3" id="0:1053"><Ellipse width="60" height="60" name="Path"/><Stroke thickness="5" name="S"><SolidColor colorValue="DDFFFFFF" name="C"/></Stroke></Shape>
+                    </Node>
+                    <Node scaleX="1.5" scaleY="1.5" name="RobotSprite" id="0:830">
+                        <Solo activeComponentId="0:840" name="RobotClips" id="0:832">
+                            <Image assetId="0:800" scaleX="1.6666667" scaleY="1.6666667" originX="0" originY="0" x="-112.5" y="-330" name="idle" id="0:840"/>
+                            <Image assetId="0:801" scaleX="1.6666667" scaleY="1.6666667" originX="0" originY="0" x="-112.5" y="-330" name="wave" id="0:841"/>
+                            <Image assetId="0:802" scaleX="1.6666667" scaleY="1.6666667" originX="0" originY="0" x="-112.5" y="-330" name="maskup" id="0:842"/>
+                            <Image assetId="0:803" scaleX="1.6666667" scaleY="1.6666667" originX="0" originY="0" x="-112.5" y="-330" name="maskhold" id="0:843"/>
+                            <Image assetId="0:804" scaleX="1.6666667" scaleY="1.6666667" originX="0" originY="0" x="-112.5" y="-330" name="maskdown" id="0:844"/>
+                            <Image assetId="0:805" scaleX="1.6666667" scaleY="1.6666667" originX="0" originY="0" x="-112.5" y="-330" name="joy" id="0:845"/>
+                            <Image assetId="0:806" scaleX="1.6666667" scaleY="1.6666667" originX="0" originY="0" x="-112.5" y="-330" name="no" id="0:846"/>
+                        </Solo>
+                        <Shape name="RobotWindow" id="0:831">
+                            <Rectangle originX="0" originY="0" x="-112.5" y="-330" width="225" height="330" name="Path"/>
+                        </Shape>
+                        <ClippingShape sourceId="0:831" name="Clip"/>
+                    </Node>
+                </Node>
+            </Node>
+            <Shape x="0" y="-6" name="RobotShadow" id="0:117">
+                <Ellipse width="280" height="50" name="Path"/>
+                <Fill fillRule="clockwise" name="Shadow"><SolidColor colorValue="59000000" name="C"/><Feather strength="14" name="F"/></Fill>
+            </Shape>
+        </Node>
+
+        <!-- ===== 3D front props (nearer than the walkers' lane, so they hide them) ===== -->
+        <Node name="Front1_Forest" id="0:1040">
+            <Image assetId="0:1002" scaleX="1.25" scaleY="1.25" originX="0" originY="0" name="forest front 3d" id="0:1022"/>
+        </Node>
+        <Node opacity="0" name="Front2_Jungle" id="0:1041">
+            <Image assetId="0:1003" scaleX="1.25" scaleY="1.25" originX="0" originY="0" name="jungle front 3d" id="0:1023"/>
+        </Node>
+        <Node opacity="0" name="Front3_Night" id="0:1042">
+            <Image assetId="0:1004" scaleX="1.25" scaleY="1.25" originX="0" originY="0" name="night front 3d" id="0:1024"/>
+        </Node>
+
+        <!-- Background life: 3D fox and deer walking across the back of the clearing -->
+        <Node name="Walkers" id="0:950">
+            <Node x="-250" y="470" scaleX="0.7" scaleY="0.7" name="WalkFox" id="0:951">
+                <Node name="WalkFoxSprite" id="0:952">
+                    <Image assetId="0:827" originX="0" originY="0" x="-112.5" y="-110" name="fox walk" id="0:954"/>
+                    <Shape name="WalkFoxWindow" id="0:953">
+                        <Rectangle originX="0" originY="0" x="-112.5" y="-110" width="225" height="110" name="Path"/>
+                    </Shape>
+                    <ClippingShape sourceId="0:953" name="Clip"/>
+                </Node>
+            </Node>
+            <Node x="1850" y="470" scaleX="-0.85" scaleY="0.85" name="WalkDeer" id="0:955">
+                <Node name="WalkDeerSprite" id="0:956">
+                    <Image assetId="0:828" originX="0" originY="0" x="-85.5" y="-150" name="deer walk" id="0:958"/>
+                    <Shape name="WalkDeerWindow" id="0:957">
+                        <Rectangle originX="0" originY="0" x="-85.5" y="-150" width="171" height="150" name="Path"/>
+                    </Shape>
+                    <ClippingShape sourceId="0:957" name="Clip"/>
+                </Node>
+            </Node>
+        </Node>
+
+        <!-- ===== 3D ground layers (holdout-cut around the trees) ===== -->
+        <Node name="FG1_Forest" id="0:190">
+            <Image assetId="0:993" scaleX="1.25" scaleY="1.25" originX="0" originY="0" name="forest ground 3d" id="0:1013"/>
+        </Node>
+        <Node opacity="0" name="FG2_Jungle" id="0:191">
+            <Image assetId="0:997" scaleX="1.25" scaleY="1.25" originX="0" originY="0" name="jungle ground 3d" id="0:1017"/>
+        </Node>
+        <Node opacity="0" name="FG3_Night" id="0:192">
+            <Image assetId="0:1001" scaleX="1.25" scaleY="1.25" originX="0" originY="0" name="night ground 3d" id="0:1021"/>
+        </Node>
+
+        <!-- ===== 3D tree layers ===== -->
+        <Node name="Mid1_Forest" id="0:160">
+            <Image assetId="0:992" scaleX="1.25" scaleY="1.25" originX="0" originY="0" name="forest trees 3d" id="0:1012"/>
+        </Node>
+        <Node opacity="0" name="Mid2_Jungle" id="0:170">
+            <Image assetId="0:996" scaleX="1.25" scaleY="1.25" originX="0" originY="0" name="jungle trees 3d" id="0:1016"/>
+        </Node>
+        <Node opacity="0" name="Mid3_Night" id="0:180">
+            <Image assetId="0:1000" scaleX="1.25" scaleY="1.25" originX="0" originY="0" name="night trees 3d" id="0:1020"/>
+        </Node>
+        </Node>
+        </Node>
+
+        <!-- ===== FAR plane: distant 3D forest and hills, moved less than the near plane ===== -->
+        <Node x="800" y="450" scaleX="1.03" scaleY="1.03" name="CamMid" id="0:703">
+        <Node x="-800" y="-450" name="CamMidInner" id="0:704">
+            <Node name="Far1_Forest" id="0:1030">
+                <Image assetId="0:991" scaleX="1.6666667" scaleY="1.6666667" originX="0" originY="0" name="forest far 3d" id="0:1011"/>
+            </Node>
+            <Node opacity="0" name="Far2_Jungle" id="0:1031">
+                <Image assetId="0:995" scaleX="1.6666667" scaleY="1.6666667" originX="0" originY="0" name="jungle far 3d" id="0:1015"/>
+            </Node>
+            <Node opacity="0" name="Far3_Night" id="0:1032">
+                <Image assetId="0:999" scaleX="1.6666667" scaleY="1.6666667" originX="0" originY="0" name="night far 3d" id="0:1019"/>
+            </Node>
+        </Node>
+        </Node>
+
+        <!-- ===== Ground surface (behind everything, moves with the near plane) ===== -->
+        <Node x="800" y="900" scaleX="1.04" scaleY="1.04" name="CamPlane" id="0:1060">
+        <Node x="-800" y="-900" name="CamPlaneInner" id="0:1061">
+            <Node name="Plane1_Forest" id="0:1070">
+                <Image assetId="0:1080" scaleX="1.6666667" scaleY="1.6666667" originX="0" originY="0" name="forest plane 3d" id="0:1025"/>
+            </Node>
+            <Node opacity="0" name="Plane2_Jungle" id="0:1071">
+                <Image assetId="0:1081" scaleX="1.6666667" scaleY="1.6666667" originX="0" originY="0" name="jungle plane 3d" id="0:1026"/>
+            </Node>
+            <Node opacity="0" name="Plane3_Night" id="0:1072">
+                <Image assetId="0:1082" scaleX="1.6666667" scaleY="1.6666667" originX="0" originY="0" name="night plane 3d" id="0:1027"/>
+            </Node>
+        </Node>
+        </Node>
+
+        <!-- ===== Sky: clouds + sun over the 3D sky ===== -->
+        <!-- ===== Sky effects: birds, clouds, sun ===== -->
+        <Node name="SkyFX" id="0:150">
+            <Node x="-450" y="110" scaleX="0.9" scaleY="0.9" name="Cloud1" id="0:162">
+                <NestedArtboard artboardId="0:407" name="cloud art"/>
+            </Node>
+            <Node x="700" y="230" scaleX="0.6" scaleY="0.6" opacity="0.9" name="Cloud2" id="0:163">
+                <NestedArtboard artboardId="0:407" name="cloud art"/>
+            </Node>
+            <Node x="1110" y="140" scaleX="0.8" scaleY="0.8" name="Sun" id="0:161">
+                <NestedArtboard artboardId="0:424" x="-160" y="-160" name="sun art"/>
+            </Node>
+        </Node>
+
+        <!-- ===== 3D skies (back) ===== -->
+        <Node name="Sky1_Forest" id="0:185">
+            <Image assetId="0:990" scaleX="2" scaleY="2" originX="0" originY="0" name="forest sky 3d" id="0:1010"/>
+        </Node>
+        <Node opacity="0" name="Sky2_Jungle" id="0:186">
+            <Image assetId="0:994" scaleX="2" scaleY="2" originX="0" originY="0" name="jungle sky 3d" id="0:1014"/>
+        </Node>
+        <Node opacity="0" name="Sky3_Night" id="0:187">
+            <Node name="Twinkles" id="0:188">
+                <Shape x="420" y="120" name="Tw1" id="0:610">
+                    <Star width="20" height="20" points="4" innerRadius="0.35" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill>
+                </Shape>
+                <Shape x="760" y="70" name="Tw2" id="0:611">
+                    <Star width="16" height="16" points="4" innerRadius="0.35" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill>
+                </Shape>
+                <Shape x="930" y="160" name="Tw3" id="0:612">
+                    <Star width="18" height="18" points="4" innerRadius="0.35" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill>
+                </Shape>
+                <Shape x="1450" y="110" name="Tw4" id="0:613">
+                    <Star width="16" height="16" points="4" innerRadius="0.35" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill>
+                </Shape>
+                <Shape x="1180" y="90" name="Moon" id="0:614">
+                    <Ellipse width="90" height="90" name="Path"/>
+                    <Fill name="Glow"><RadialGradient startX="0" startY="0" endX="45" endY="0" name="G"><GradientStop colorValue="FFFFFDF0" position="0.7"/><GradientStop colorValue="FFE8E2B0" position="1"/></RadialGradient></Fill>
+                </Shape>
+            </Node>
+            <Image assetId="0:998" scaleX="2" scaleY="2" originX="0" originY="0" name="night sky 3d" id="0:1018"/>
+        </Node>
+
+        <!-- ================= State machine ================= -->
+        <StateMachine name="GameSM" id="0:4">
+            <StateMachineNumber name="scene" value="1" id="0:5"/>
+            <StateMachineNumber name="breathStage" id="0:6"/>
+            <StateMachineNumber name="breathCount" id="0:7"/>
+            <StateMachineBool name="idle" id="0:8"/>
+            <StateMachineTrigger name="success" id="0:9"/>
+            <StateMachineTrigger name="noise" id="0:10"/>
+
+            <StateMachineLayer name="Scene" id="0:400">
+                <AnyState x="0" y="-150"/>
+                <ExitState x="700" y="-150"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="0:301"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:201" id="0:301">
+                    <StateMachineFireEvent eventId="0:11" occursValue="0"/>
+                    <StateTransition stateToId="0:302" duration="500"><TransitionNumberCondition inputId="0:5" opValue="equal" value="2"/></StateTransition>
+                    <StateTransition stateToId="0:303" duration="500"><TransitionNumberCondition inputId="0:5" opValue="equal" value="3"/></StateTransition>
+                </AnimationState>
+                <AnimationState x="400" y="-100" animationId="0:202" id="0:302">
+                    <StateMachineFireEvent eventId="0:11" occursValue="0"/>
+                    <StateTransition stateToId="0:301" duration="500"><TransitionNumberCondition inputId="0:5" opValue="equal" value="1"/></StateTransition>
+                    <StateTransition stateToId="0:303" duration="500"><TransitionNumberCondition inputId="0:5" opValue="equal" value="3"/></StateTransition>
+                </AnimationState>
+                <AnimationState x="400" y="100" animationId="0:203" id="0:303">
+                    <StateMachineFireEvent eventId="0:11" occursValue="0"/>
+                    <StateTransition stateToId="0:301" duration="500"><TransitionNumberCondition inputId="0:5" opValue="equal" value="1"/></StateTransition>
+                    <StateTransition stateToId="0:302" duration="500"><TransitionNumberCondition inputId="0:5" opValue="equal" value="2"/></StateTransition>
+                </AnimationState>
+            </StateMachineLayer>
+
+            <StateMachineLayer name="Ambient" id="0:401">
+                <AnyState x="0" y="-150"/>
+                <ExitState x="400" y="-150"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="0:310"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:210" id="0:310"/>
+            </StateMachineLayer>
+
+            <StateMachineLayer name="SkyLoop" id="0:430">
+                <AnyState x="0" y="-150"/>
+                <ExitState x="400" y="-150"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="0:350"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:250" id="0:350"/>
+            </StateMachineLayer>
+
+
+            <StateMachineLayer name="Robot" id="0:402">
+                <AnyState x="600" y="-300">
+                    <StateTransition stateToId="0:327" duration="150"><TransitionTriggerCondition inputId="0:9"/></StateTransition>
+                    <StateTransition stateToId="0:328" duration="150"><TransitionTriggerCondition inputId="0:10"/></StateTransition>
+                </AnyState>
+                <ExitState x="1300" y="-300"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="0:320"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:220" id="0:320">
+                    <StateTransition stateToId="0:321" duration="250"><TransitionBoolCondition inputId="0:8" opValue="equal"/></StateTransition>
+                    <StateTransition stateToId="0:322" duration="150"><TransitionNumberCondition inputId="0:6" opValue="equal" value="1"/></StateTransition>
+                </AnimationState>
+                <AnimationState x="200" y="200" animationId="0:221" id="0:321">
+                    <StateTransition stateToId="0:320" duration="250"><TransitionBoolCondition inputId="0:8" opValue="notEqual"/></StateTransition>
+                    <StateTransition stateToId="0:322" duration="150"><TransitionNumberCondition inputId="0:6" opValue="equal" value="1"/></StateTransition>
+                </AnimationState>
+                <AnimationState x="450" y="0" animationId="0:222" id="0:322">
+                    <StateTransition stateToId="0:323" duration="150"><TransitionNumberCondition inputId="0:6" opValue="equal" value="2"/></StateTransition>
+                    <StateTransition stateToId="0:325" duration="150"><TransitionNumberCondition inputId="0:6" opValue="equal" value="4"/></StateTransition>
+                    <StateTransition stateToId="0:320" duration="250"><TransitionNumberCondition inputId="0:6" opValue="equal" value="0"/></StateTransition>
+                </AnimationState>
+                <AnimationState x="700" y="0" animationId="0:223" id="0:323">
+                    <StateTransition stateToId="0:324" duration="150"><TransitionNumberCondition inputId="0:6" opValue="equal" value="3"/></StateTransition>
+                    <StateTransition stateToId="0:325" duration="150"><TransitionNumberCondition inputId="0:6" opValue="equal" value="4"/></StateTransition>
+                    <StateTransition stateToId="0:320" duration="250"><TransitionNumberCondition inputId="0:6" opValue="equal" value="0"/></StateTransition>
+                </AnimationState>
+                <AnimationState x="950" y="0" animationId="0:224" id="0:324">
+                    <StateTransition stateToId="0:325" duration="150"><TransitionNumberCondition inputId="0:6" opValue="equal" value="4"/></StateTransition>
+                    <StateTransition stateToId="0:320" duration="250"><TransitionNumberCondition inputId="0:6" opValue="equal" value="0"/></StateTransition>
+                </AnimationState>
+                <AnimationState x="700" y="200" animationId="0:225" id="0:325">
+                    <StateTransition stateToId="0:322" duration="150"><TransitionNumberCondition inputId="0:6" opValue="equal" value="1"/></StateTransition>
+                    <StateTransition stateToId="0:320" duration="250"><TransitionNumberCondition inputId="0:6" opValue="equal" value="0"/></StateTransition>
+                </AnimationState>
+                <AnimationState x="450" y="-200" reset="true" animationId="0:227" id="0:327">
+                    <StateTransition stateToId="0:320" duration="250" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100">
+                        <StateMachineFireEvent eventId="0:12" occursValue="0"/>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState x="950" y="-200" reset="true" animationId="0:228" id="0:328">
+                    <StateTransition stateToId="0:320" duration="250" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100">
+                        <StateMachineFireEvent eventId="0:13" occursValue="0"/>
+                    </StateTransition>
+                </AnimationState>
+            </StateMachineLayer>
+
+            <StateMachineLayer name="Animal" id="0:403">
+                <AnyState x="600" y="-300">
+                    <StateTransition stateToId="0:333" duration="150"><TransitionTriggerCondition inputId="0:9"/></StateTransition>
+                    <StateTransition stateToId="0:334" duration="150"><TransitionTriggerCondition inputId="0:10"/></StateTransition>
+                </AnyState>
+                <ExitState x="1200" y="-300"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="0:330"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:230" id="0:330">
+                    <StateTransition stateToId="0:331" duration="200"><TransitionNumberCondition inputId="0:6" opValue="greaterThanOrEqual" value="1"/></StateTransition>
+                </AnimationState>
+                <AnimationState x="450" y="0" animationId="0:231" id="0:331">
+                    <StateTransition stateToId="0:336" duration="120"><TransitionNumberCondition inputId="0:6" opValue="greaterThanOrEqual" value="3"/></StateTransition>
+                    <StateTransition stateToId="0:330" duration="300"><TransitionNumberCondition inputId="0:6" opValue="equal" value="0"/></StateTransition>
+                </AnimationState>
+                <AnimationState x="700" y="0" animationId="0:232" id="0:332">
+                    <StateTransition stateToId="0:330" duration="300"><TransitionNumberCondition inputId="0:6" opValue="equal" value="0"/></StateTransition>
+                </AnimationState>
+                <AnimationState x="450" y="-200" reset="true" animationId="0:233" id="0:333">
+                    <StateTransition stateToId="0:335" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+                <AnimationState x="950" y="-200" reset="true" animationId="0:234" id="0:334">
+                    <StateTransition stateToId="0:335" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+                <AnimationState x="700" y="-450" reset="true" animationId="0:236" id="0:336">
+                    <StateTransition stateToId="0:337" duration="120" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+                <AnimationState x="950" y="-450" reset="true" animationId="0:233" id="0:337">
+                    <StateTransition stateToId="0:338" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+                <AnimationState x="1200" y="-450" animationId="0:237" id="0:338">
+                    <StateTransition stateToId="0:335"><TransitionNumberCondition inputId="0:6" opValue="equal" value="0"/></StateTransition>
+                </AnimationState>
+                <AnimationState x="700" y="200" reset="true" animationId="0:235" id="0:335">
+                    <StateTransition stateToId="0:330" duration="200" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+            </StateMachineLayer>
+
+            <!-- 3D sprite layers: mirror the Robot / Animal layers and play the matching clip -->
+            <StateMachineLayer name="RobotSprite" id="0:432">
+                <AnyState x="600" y="-300">
+                    <StateTransition stateToId="0:365"><TransitionTriggerCondition inputId="0:9"/></StateTransition>
+                    <StateTransition stateToId="0:366"><TransitionTriggerCondition inputId="0:10"/></StateTransition>
+                </AnyState>
+                <ExitState x="1300" y="-300"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="0:360"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:900" id="0:360">
+                    <StateTransition stateToId="0:361"><TransitionBoolCondition inputId="0:8" opValue="equal"/></StateTransition>
+                    <StateTransition stateToId="0:362"><TransitionNumberCondition inputId="0:6" opValue="equal" value="1"/></StateTransition>
+                </AnimationState>
+                <AnimationState x="200" y="200" animationId="0:901" id="0:361">
+                    <StateTransition stateToId="0:360"><TransitionBoolCondition inputId="0:8" opValue="notEqual"/></StateTransition>
+                    <StateTransition stateToId="0:362"><TransitionNumberCondition inputId="0:6" opValue="equal" value="1"/></StateTransition>
+                </AnimationState>
+                <AnimationState x="450" y="0" reset="true" animationId="0:902" id="0:362">
+                    <StateTransition stateToId="0:363"><TransitionNumberCondition inputId="0:6" opValue="greaterThanOrEqual" value="2"/><TransitionNumberCondition inputId="0:6" opValue="lessThan" value="4"/></StateTransition>
+                    <StateTransition stateToId="0:364"><TransitionNumberCondition inputId="0:6" opValue="equal" value="4"/></StateTransition>
+                    <StateTransition stateToId="0:360"><TransitionNumberCondition inputId="0:6" opValue="equal" value="0"/></StateTransition>
+                </AnimationState>
+                <AnimationState x="700" y="0" animationId="0:903" id="0:363">
+                    <StateTransition stateToId="0:364"><TransitionNumberCondition inputId="0:6" opValue="equal" value="4"/></StateTransition>
+                    <StateTransition stateToId="0:360"><TransitionNumberCondition inputId="0:6" opValue="equal" value="0"/></StateTransition>
+                </AnimationState>
+                <AnimationState x="700" y="200" reset="true" animationId="0:904" id="0:364">
+                    <StateTransition stateToId="0:362"><TransitionNumberCondition inputId="0:6" opValue="equal" value="1"/></StateTransition>
+                    <StateTransition stateToId="0:360"><TransitionNumberCondition inputId="0:6" opValue="equal" value="0"/></StateTransition>
+                </AnimationState>
+                <AnimationState x="450" y="-200" reset="true" animationId="0:905" id="0:365">
+                    <StateTransition stateToId="0:360" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+                <AnimationState x="950" y="-200" reset="true" animationId="0:906" id="0:366">
+                    <StateTransition stateToId="0:360" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+            </StateMachineLayer>
+
+            <StateMachineLayer name="AnimalSprite" id="0:433">
+                <AnyState x="600" y="-300">
+                    <StateTransition stateToId="0:373"><TransitionTriggerCondition inputId="0:9"/></StateTransition>
+                    <StateTransition stateToId="0:374"><TransitionTriggerCondition inputId="0:10"/></StateTransition>
+                </AnyState>
+                <ExitState x="1200" y="-300"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="0:370"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:910" id="0:370">
+                    <StateTransition stateToId="0:371"><TransitionNumberCondition inputId="0:6" opValue="greaterThanOrEqual" value="1"/></StateTransition>
+                </AnimationState>
+                <AnimationState x="450" y="0" animationId="0:911" id="0:371">
+                    <StateTransition stateToId="0:376"><TransitionNumberCondition inputId="0:6" opValue="greaterThanOrEqual" value="3"/></StateTransition>
+                    <StateTransition stateToId="0:370"><TransitionNumberCondition inputId="0:6" opValue="equal" value="0"/></StateTransition>
+                </AnimationState>
+                <AnimationState x="700" y="0" animationId="0:912" id="0:372">
+                    <StateTransition stateToId="0:370"><TransitionNumberCondition inputId="0:6" opValue="equal" value="0"/></StateTransition>
+                </AnimationState>
+                <AnimationState x="450" y="-200" reset="true" animationId="0:913" id="0:373">
+                    <StateTransition stateToId="0:375" enableExitTime="true" exitTime="1500"/>
+                </AnimationState>
+                <AnimationState x="950" y="-200" reset="true" animationId="0:914" id="0:374">
+                    <StateTransition stateToId="0:375" enableExitTime="true" exitTime="1500"/>
+                </AnimationState>
+                <AnimationState x="700" y="-450" reset="true" animationId="0:916" id="0:376">
+                    <StateTransition stateToId="0:377" enableExitTime="true" exitTime="833"/>
+                </AnimationState>
+                <AnimationState x="950" y="-450" reset="true" animationId="0:913" id="0:377">
+                    <StateTransition stateToId="0:378" enableExitTime="true" exitTime="1500"/>
+                </AnimationState>
+                <AnimationState x="1200" y="-450" animationId="0:913" id="0:378">
+                    <StateTransition stateToId="0:375"><TransitionNumberCondition inputId="0:6" opValue="equal" value="0"/></StateTransition>
+                </AnimationState>
+                <AnimationState x="700" y="200" reset="true" animationId="0:915" id="0:375">
+                    <StateTransition stateToId="0:370" enableExitTime="true" exitTime="833"/>
+                </AnimationState>
+            </StateMachineLayer>
+            <StateMachineLayer name="WalkerCycles" id="0:434">
+                <AnyState x="0" y="-150"/>
+                <ExitState x="400" y="-150"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="0:380"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:960" id="0:380"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="WalkerCycles2" id="0:435">
+                <AnyState x="0" y="-150"/>
+                <ExitState x="400" y="-150"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="0:381"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:961" id="0:381"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="WalkerPaths" id="0:436">
+                <AnyState x="0" y="-150"/>
+                <ExitState x="400" y="-150"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="0:382"/></EntryState>
+                <AnimationState x="200" y="0" animationId="0:962" id="0:382"/>
+            </StateMachineLayer>
+        </StateMachine>
+
+        <!-- ================= Scene selection ================= -->
+        <LinearAnimation duration="1" name="Scene1_Forest" id="0:201">
+            <KeyedObject objectId="0:185"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:186"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:187"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:160"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:170"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:180"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:190"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:191"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:192"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:111"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:120"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:130"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:150"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:161"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:155"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1030"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1031"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1032"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1040"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1041"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1042"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1070"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1071"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1072"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="1" name="Scene2_Jungle" id="0:202">
+            <KeyedObject objectId="0:185"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:186"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:187"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:160"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:170"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:180"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:190"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:191"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:192"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:111"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:120"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:130"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:150"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:161"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:155"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1030"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1031"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1032"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1040"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1041"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1042"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1070"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1071"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1072"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="1" name="Scene3_Night" id="0:203">
+            <KeyedObject objectId="0:185"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:186"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:187"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:160"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:170"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:180"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:190"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:191"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:192"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:111"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:120"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:130"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:150"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:161"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:155"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1030"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1031"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1032"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1040"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1041"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1042"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1070"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1071"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1072"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+
+        <!-- ================= Ambient: parallax drift, breathing, glows (10 s loop) ================= -->
+        <LinearAnimation loopValue="loop" duration="600" name="Ambient_Parallax" id="0:210">
+            <KeyedObject objectId="0:701">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble value="800" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="784" frame="300" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="800" frame="600"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="1.04" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.07" frame="300" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.04" frame="600"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1.04" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.07" frame="300" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.04" frame="600"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:1060">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble value="800" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="784" frame="300" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="800" frame="600"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="1.04" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.07" frame="300" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.04" frame="600"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1.04" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.07" frame="300" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.04" frame="600"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:703">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble value="800" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="794" frame="300" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="800" frame="600"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:161">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="0.8" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.86" frame="300" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.8" frame="600"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="0.8" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.86" frame="300" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.8" frame="600"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:142">
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-6" frame="60" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="120" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-6" frame="180" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="240" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-6" frame="300" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="360" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-6" frame="420" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="480" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-6" frame="540" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="600"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:115">
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.025" frame="75" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="150" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.025" frame="225" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="300" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.025" frame="375" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="450" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.025" frame="525" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="600"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <!-- ================= Sky loop: clouds, birds, sun, twinkles, fireflies (20 s) ================= -->
+        <LinearAnimation loopValue="loop" duration="1200" name="SkyLoop" id="0:250">
+            <KeyedObject objectId="0:162">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble value="-450" frame="0" interpolationType="linear"/>
+                    <KeyFrameDouble value="1650" frame="1200"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:163">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble value="700" frame="0" interpolationType="linear"/>
+                    <KeyFrameDouble value="1650" frame="543" interpolationType="hold"/>
+                    <KeyFrameDouble value="-450" frame="544" interpolationType="linear"/>
+                    <KeyFrameDouble value="700" frame="1200"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:161">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="linear"/>
+                    <KeyFrameDouble value="6.2831855" frame="1200"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:610"><KeyedProperty property="opacity">
+                <KeyFrameDouble value="1" frame="0" interpolationType="linear"/><KeyFrameDouble value="0.2" frame="150" interpolationType="linear"/><KeyFrameDouble value="1" frame="300" interpolationType="linear"/><KeyFrameDouble value="0.3" frame="700" interpolationType="linear"/><KeyFrameDouble value="1" frame="1200"/>
+            </KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:611"><KeyedProperty property="opacity">
+                <KeyFrameDouble value="0.3" frame="0" interpolationType="linear"/><KeyFrameDouble value="1" frame="250" interpolationType="linear"/><KeyFrameDouble value="0.2" frame="500" interpolationType="linear"/><KeyFrameDouble value="1" frame="900" interpolationType="linear"/><KeyFrameDouble value="0.3" frame="1200"/>
+            </KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:612"><KeyedProperty property="opacity">
+                <KeyFrameDouble value="0.6" frame="0" interpolationType="linear"/><KeyFrameDouble value="0.1" frame="400" interpolationType="linear"/><KeyFrameDouble value="1" frame="650" interpolationType="linear"/><KeyFrameDouble value="0.6" frame="1200"/>
+            </KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:613"><KeyedProperty property="opacity">
+                <KeyFrameDouble value="1" frame="0" interpolationType="linear"/><KeyFrameDouble value="0.3" frame="350" interpolationType="linear"/><KeyFrameDouble value="1" frame="800" interpolationType="linear"/><KeyFrameDouble value="0.2" frame="1000" interpolationType="linear"/><KeyFrameDouble value="1" frame="1200"/>
+            </KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:600">
+                <KeyedProperty property="x"><KeyFrameDouble value="300" frame="0" interpolationType="linear"/><KeyFrameDouble value="360" frame="400" interpolationType="linear"/><KeyFrameDouble value="270" frame="800" interpolationType="linear"/><KeyFrameDouble value="300" frame="1200"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="600" frame="0" interpolationType="linear"/><KeyFrameDouble value="540" frame="500" interpolationType="linear"/><KeyFrameDouble value="600" frame="1200"/></KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="1" frame="0" interpolationType="linear"/><KeyFrameDouble value="0.2" frame="200" interpolationType="linear"/><KeyFrameDouble value="1" frame="450" interpolationType="linear"/><KeyFrameDouble value="0.3" frame="850" interpolationType="linear"/><KeyFrameDouble value="1" frame="1200"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:601">
+                <KeyedProperty property="x"><KeyFrameDouble value="520" frame="0" interpolationType="linear"/><KeyFrameDouble value="470" frame="600" interpolationType="linear"/><KeyFrameDouble value="520" frame="1200"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="520" frame="0" interpolationType="linear"/><KeyFrameDouble value="470" frame="300" interpolationType="linear"/><KeyFrameDouble value="560" frame="800" interpolationType="linear"/><KeyFrameDouble value="520" frame="1200"/></KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0.3" frame="0" interpolationType="linear"/><KeyFrameDouble value="1" frame="300" interpolationType="linear"/><KeyFrameDouble value="0.2" frame="700" interpolationType="linear"/><KeyFrameDouble value="0.3" frame="1200"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:602">
+                <KeyedProperty property="x"><KeyFrameDouble value="900" frame="0" interpolationType="linear"/><KeyFrameDouble value="960" frame="500" interpolationType="linear"/><KeyFrameDouble value="900" frame="1200"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="580" frame="0" interpolationType="linear"/><KeyFrameDouble value="640" frame="600" interpolationType="linear"/><KeyFrameDouble value="580" frame="1200"/></KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0.8" frame="0" interpolationType="linear"/><KeyFrameDouble value="0.2" frame="350" interpolationType="linear"/><KeyFrameDouble value="1" frame="750" interpolationType="linear"/><KeyFrameDouble value="0.8" frame="1200"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:603">
+                <KeyedProperty property="x"><KeyFrameDouble value="1050" frame="0" interpolationType="linear"/><KeyFrameDouble value="1000" frame="400" interpolationType="linear"/><KeyFrameDouble value="1090" frame="900" interpolationType="linear"/><KeyFrameDouble value="1050" frame="1200"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="450" frame="0" interpolationType="linear"/><KeyFrameDouble value="400" frame="600" interpolationType="linear"/><KeyFrameDouble value="450" frame="1200"/></KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0.2" frame="0" interpolationType="linear"/><KeyFrameDouble value="1" frame="400" interpolationType="linear"/><KeyFrameDouble value="0.4" frame="900" interpolationType="linear"/><KeyFrameDouble value="0.2" frame="1200"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:604">
+                <KeyedProperty property="x"><KeyFrameDouble value="1450" frame="0" interpolationType="linear"/><KeyFrameDouble value="1400" frame="600" interpolationType="linear"/><KeyFrameDouble value="1450" frame="1200"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="620" frame="0" interpolationType="linear"/><KeyFrameDouble value="560" frame="450" interpolationType="linear"/><KeyFrameDouble value="620" frame="1200"/></KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="1" frame="0" interpolationType="linear"/><KeyFrameDouble value="0.3" frame="500" interpolationType="linear"/><KeyFrameDouble value="1" frame="1200"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:605">
+                <KeyedProperty property="x"><KeyFrameDouble value="180" frame="0" interpolationType="linear"/><KeyFrameDouble value="230" frame="700" interpolationType="linear"/><KeyFrameDouble value="180" frame="1200"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="420" frame="0" interpolationType="linear"/><KeyFrameDouble value="470" frame="350" interpolationType="linear"/><KeyFrameDouble value="420" frame="1200"/></KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0.5" frame="0" interpolationType="linear"/><KeyFrameDouble value="1" frame="600" interpolationType="linear"/><KeyFrameDouble value="0.5" frame="1200"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+
+        <!-- ================= Robot FX (body squash / breath / puff; the 3D sprite does the acting) ================= -->
+        <LinearAnimation duration="20" name="R_Ready" id="0:220">
+            <KeyedObject objectId="0:141">
+                <KeyedProperty property="y"><KeyFrameDouble value="0"/></KeyedProperty>
+                <KeyedProperty property="rotation"><KeyFrameDouble value="0"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="1"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:149"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1050"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="20" name="R_Wave" id="0:221">
+            <KeyedObject objectId="0:141">
+                <KeyedProperty property="rotation"><KeyFrameDouble value="0"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="1"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:1050"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="30" name="R_InhalePartial" id="0:222">
+            <KeyedObject objectId="0:141"><KeyedProperty property="scaleY"><KeyFrameDouble value="1" frame="0" interpolationType="linear"/><KeyFrameDouble value="1.03" frame="30"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1050"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="20" name="R_InhaleFull" id="0:223">
+            <KeyedObject objectId="0:141"><KeyedProperty property="scaleY"><KeyFrameDouble value="1.03" frame="0" interpolationType="linear"/><KeyFrameDouble value="1.05" frame="20"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1050"><KeyedProperty property="opacity"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/><KeyFrameDouble value="1" frame="20"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="40" name="R_InhaleContinued" id="0:224">
+            <KeyedObject objectId="0:141"><KeyedProperty property="scaleY"><KeyFrameDouble value="1.05" frame="0" interpolationType="linear"/><KeyFrameDouble value="1.065" frame="20" interpolationType="linear"/><KeyFrameDouble value="1.05" frame="40"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1050"><KeyedProperty property="opacity"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:1051">
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="0.300" frame="0" interpolationType="linear"/><KeyFrameDouble value="1.7" frame="40" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="0.300" frame="0" interpolationType="linear"/><KeyFrameDouble value="1.7" frame="40" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="1.000" frame="0" interpolationType="linear"/><KeyFrameDouble value="0" frame="40" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:1052">
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="0.755" frame="0" interpolationType="linear"/><KeyFrameDouble value="1.7" frame="27" interpolationType="hold"/><KeyFrameDouble value="0.3" frame="28" interpolationType="linear"/><KeyFrameDouble value="0.755" frame="40"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="0.755" frame="0" interpolationType="linear"/><KeyFrameDouble value="1.7" frame="27" interpolationType="hold"/><KeyFrameDouble value="0.3" frame="28" interpolationType="linear"/><KeyFrameDouble value="0.755" frame="40"/></KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0.675" frame="0" interpolationType="linear"/><KeyFrameDouble value="0" frame="27" interpolationType="hold"/><KeyFrameDouble value="1" frame="28" interpolationType="linear"/><KeyFrameDouble value="0.675" frame="40"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:1053">
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="1.210" frame="0" interpolationType="linear"/><KeyFrameDouble value="1.7" frame="14" interpolationType="hold"/><KeyFrameDouble value="0.3" frame="15" interpolationType="linear"/><KeyFrameDouble value="1.210" frame="40"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="1.210" frame="0" interpolationType="linear"/><KeyFrameDouble value="1.7" frame="14" interpolationType="hold"/><KeyFrameDouble value="0.3" frame="15" interpolationType="linear"/><KeyFrameDouble value="1.210" frame="40"/></KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0.350" frame="0" interpolationType="linear"/><KeyFrameDouble value="0" frame="14" interpolationType="hold"/><KeyFrameDouble value="1" frame="15" interpolationType="linear"/><KeyFrameDouble value="0.350" frame="40"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:1054">
+                <KeyedProperty property="y"><KeyFrameDouble value="-30" frame="0" interpolationType="linear"/><KeyFrameDouble value="-100" frame="40"/></KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/><KeyFrameDouble value="1" frame="10" interpolationType="linear"/><KeyFrameDouble value="0" frame="40"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:1055">
+                <KeyedProperty property="y"><KeyFrameDouble value="-20" frame="0" interpolationType="linear"/><KeyFrameDouble value="-90" frame="40"/></KeyedProperty>
+                <KeyedProperty property="x"><KeyFrameDouble value="-10" frame="0" interpolationType="linear"/><KeyFrameDouble value="-60" frame="40"/></KeyedProperty>
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/><KeyFrameDouble value="0" frame="15" interpolationType="linear"/><KeyFrameDouble value="1" frame="25" interpolationType="linear"/><KeyFrameDouble value="0" frame="40"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="40" name="R_Exhale" id="0:225">
+            <KeyedObject objectId="0:141"><KeyedProperty property="scaleY"><KeyFrameDouble value="1.05" frame="0" interpolationType="linear"/><KeyFrameDouble value="1" frame="24"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:149">
+                <KeyedProperty property="opacity"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/><KeyFrameDouble value="1" frame="10" interpolationType="linear"/><KeyFrameDouble value="0" frame="40"/></KeyedProperty>
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="0.6" frame="0" interpolationType="linear"/><KeyFrameDouble value="1.3" frame="40"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="0.6" frame="0" interpolationType="linear"/><KeyFrameDouble value="1.3" frame="40"/></KeyedProperty>
+                <KeyedProperty property="x"><KeyFrameDouble value="-180" frame="0" interpolationType="linear"/><KeyFrameDouble value="-240" frame="40"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:1050"><KeyedProperty property="opacity"><KeyFrameDouble value="1" frame="0" interpolationType="linear"/><KeyFrameDouble value="0" frame="12"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="190" name="R_JumpJoy" id="0:227">
+            <KeyedObject objectId="0:141">
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="1"/></KeyedProperty>
+                <KeyedProperty property="rotation"><KeyFrameDouble value="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:1050"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="105" name="R_WobbleShrug" id="0:228">
+            <KeyedObject objectId="0:141">
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1" frame="34" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.85" frame="40" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="52"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0" frame="34" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.12" frame="44" interpolationType="linear"/>
+                    <KeyFrameDouble value="-0.08" frame="54" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.04" frame="62" interpolationType="linear"/>
+                    <KeyFrameDouble value="0" frame="70"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:1050"><KeyedProperty property="opacity"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+
+        <!-- ================= Animal animations ================= -->
+        <LinearAnimation loopValue="loop" duration="90" name="A_Idle" id="0:230">
+            <KeyedObject objectId="0:110">
+                <KeyedProperty property="x"><KeyFrameDouble value="700"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="790"/></KeyedProperty>
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="1"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="1"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:115">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.025" frame="45" interpolationType="linear"/>
+                    <KeyFrameDouble value="0" frame="90"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:112"><KeyedProperty property="scaleY"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:121"><KeyedProperty property="rotation"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:131"><KeyedProperty property="rotation"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+
+        <LinearAnimation duration="30" name="A_Curious" id="0:231">
+            <KeyedObject objectId="0:110">
+                <KeyedProperty property="x"><KeyFrameDouble value="700" frame="0" interpolationType="linear"/><KeyFrameDouble value="760" frame="30"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="790"/></KeyedProperty>
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="1"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="1"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:115"><KeyedProperty property="rotation"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/><KeyFrameDouble value="0.06" frame="30"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:112"><KeyedProperty property="scaleY"><KeyFrameDouble value="1" frame="0" interpolationType="linear"/><KeyFrameDouble value="1.06" frame="30"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:121"><KeyedProperty property="rotation"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/><KeyFrameDouble value="0.12" frame="30"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:131"><KeyedProperty property="rotation"><KeyFrameDouble value="0" frame="0" interpolationType="linear"/><KeyFrameDouble value="0.08" frame="30"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+
+        <LinearAnimation loopValue="loop" duration="30" name="A_Excited" id="0:232">
+            <KeyedObject objectId="0:110">
+                <KeyedProperty property="x"><KeyFrameDouble value="760"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="790" frame="0" interpolationType="linear"/><KeyFrameDouble value="765" frame="15" interpolationType="linear"/><KeyFrameDouble value="790" frame="30"/></KeyedProperty>
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="1"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="1"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:115"><KeyedProperty property="rotation"><KeyFrameDouble value="0.06"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:112"><KeyedProperty property="scaleY"><KeyFrameDouble value="1.06" frame="0" interpolationType="linear"/><KeyFrameDouble value="0.96" frame="15" interpolationType="linear"/><KeyFrameDouble value="1.06" frame="30"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:121"><KeyedProperty property="rotation"><KeyFrameDouble value="0.12" frame="0" interpolationType="linear"/><KeyFrameDouble value="-0.1" frame="15" interpolationType="linear"/><KeyFrameDouble value="0.12" frame="30"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:131"><KeyedProperty property="rotation"><KeyFrameDouble value="0.08" frame="0" interpolationType="linear"/><KeyFrameDouble value="-0.06" frame="15" interpolationType="linear"/><KeyFrameDouble value="0.08" frame="30"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+
+        <LinearAnimation duration="90" name="A_HappyExit" id="0:233">
+            <KeyedObject objectId="0:110">
+                <KeyedProperty property="x"><KeyFrameDouble value="760" frame="0" interpolationType="linear"/><KeyFrameDouble value="760" frame="20" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.9" y2="0.6"/></KeyFrameDouble><KeyFrameDouble value="-380" frame="90"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="790" frame="0" interpolationType="linear"/><KeyFrameDouble value="700" frame="10" interpolationType="linear"/><KeyFrameDouble value="790" frame="20" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.9" y2="0.6"/></KeyFrameDouble><KeyFrameDouble value="1010" frame="90"/></KeyedProperty>
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="1" frame="0" interpolationType="linear"/><KeyFrameDouble value="1" frame="20" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.9" y2="0.6"/></KeyFrameDouble><KeyFrameDouble value="1.9" frame="90"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="1" frame="0" interpolationType="linear"/><KeyFrameDouble value="1" frame="20" interpolationType="cubic"><CubicEaseInterpolator x1="0.45" y1="0" x2="0.9" y2="0.6"/></KeyFrameDouble><KeyFrameDouble value="1.9" frame="90"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:115"><KeyedProperty property="rotation"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+
+        <LinearAnimation duration="90" name="A_PounceRunOff" id="0:234">
+            <KeyedObject objectId="0:110">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble value="700" frame="0" interpolationType="linear"/>
+                    <KeyFrameDouble value="950" frame="20" interpolationType="linear"/>
+                    <KeyFrameDouble value="1170" frame="35" interpolationType="linear"/>
+                    <KeyFrameDouble value="1170" frame="45" interpolationType="linear"/>
+                    <KeyFrameDouble value="1000" frame="55" interpolationType="linear"/>
+                    <KeyFrameDouble value="900" frame="65" interpolationType="linear"/>
+                    <KeyFrameDouble value="-300" frame="90"/>
+                </KeyedProperty>
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="790" frame="0" interpolationType="linear"/>
+                    <KeyFrameDouble value="380" frame="20" interpolationType="linear"/>
+                    <KeyFrameDouble value="430" frame="35" interpolationType="linear"/>
+                    <KeyFrameDouble value="430" frame="45" interpolationType="linear"/>
+                    <KeyFrameDouble value="640" frame="55" interpolationType="linear"/>
+                    <KeyFrameDouble value="790" frame="65"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="1" frame="0" interpolationType="hold"/>
+                    <KeyFrameDouble value="-1" frame="55" interpolationType="hold"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:115">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.35" frame="20" interpolationType="linear"/>
+                    <KeyFrameDouble value="0" frame="35"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <LinearAnimation duration="50" name="A_Panic" id="0:236">
+            <KeyedObject objectId="0:110">
+                <KeyedProperty property="x"><KeyFrameDouble value="760" frame="0" interpolationType="linear"/><KeyFrameDouble value="690" frame="14" interpolationType="linear"/><KeyFrameDouble value="690" frame="50"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="790" frame="0" interpolationType="linear"/><KeyFrameDouble value="720" frame="7" interpolationType="linear"/><KeyFrameDouble value="790" frame="14"/></KeyedProperty>
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="1"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="1"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:115">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="linear"/>
+                    <KeyFrameDouble value="-0.14" frame="7" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.1" frame="18" interpolationType="linear"/>
+                    <KeyFrameDouble value="-0.08" frame="28" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.05" frame="38" interpolationType="linear"/>
+                    <KeyFrameDouble value="0" frame="50"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="10" name="A_Gone" id="0:237">
+            <KeyedObject objectId="0:110">
+                <KeyedProperty property="x"><KeyFrameDouble value="-380"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="1010"/></KeyedProperty>
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="1.9"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="1.9"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="50" name="A_Return" id="0:235">
+            <KeyedObject objectId="0:110">
+                <KeyedProperty property="x"><KeyFrameDouble value="-300" frame="0" interpolationType="linear"/><KeyFrameDouble value="700" frame="50"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="790"/></KeyedProperty>
+                <KeyedProperty property="scaleX"><KeyFrameDouble value="1"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble value="1"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:115"><KeyedProperty property="rotation"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:112"><KeyedProperty property="scaleY"><KeyFrameDouble value="1"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:121"><KeyedProperty property="rotation"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:131"><KeyedProperty property="rotation"><KeyFrameDouble value="0"/></KeyedProperty></KeyedObject>
+        </LinearAnimation>
+
+        <!-- ================= 3D sprite clips (12 fps, quantized: linear keys step cell by cell) ================= -->
+        <LinearAnimation fps="12" quantize="true" loopValue="loop" duration="24" name="RS_idle" id="0:900">
+            <KeyedObject objectId="0:832"><KeyedProperty property="activeComponentId"><KeyFrameId value="0:840"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:840">
+                <KeyedProperty property="x"><KeyFrameDouble value="-112.5" frame="0" interpolationType="linear"/><KeyFrameDouble value="-3712.5" frame="16" interpolationType="hold"/><KeyFrameDouble value="-112.5" frame="17" interpolationType="linear"/><KeyFrameDouble value="-1462.5" frame="23" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="-330" frame="0"/><KeyFrameDouble value="-660" frame="17"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation fps="12" quantize="true" loopValue="loop" duration="23" name="RS_wave" id="0:901">
+            <KeyedObject objectId="0:832"><KeyedProperty property="activeComponentId"><KeyFrameId value="0:841"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:841">
+                <KeyedProperty property="x"><KeyFrameDouble value="-112.5" frame="0" interpolationType="linear"/><KeyFrameDouble value="-3712.5" frame="16" interpolationType="hold"/><KeyFrameDouble value="-112.5" frame="17" interpolationType="linear"/><KeyFrameDouble value="-1237.5" frame="22" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="-330" frame="0"/><KeyFrameDouble value="-660" frame="17"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation fps="12" quantize="true" duration="12" name="RS_maskup" id="0:902">
+            <KeyedObject objectId="0:832"><KeyedProperty property="activeComponentId"><KeyFrameId value="0:842"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:842">
+                <KeyedProperty property="x"><KeyFrameDouble value="-112.5" frame="0" interpolationType="linear"/><KeyFrameDouble value="-2587.5" frame="11" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation fps="12" quantize="true" loopValue="loop" duration="24" name="RS_maskhold" id="0:903">
+            <KeyedObject objectId="0:832"><KeyedProperty property="activeComponentId"><KeyFrameId value="0:843"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:843">
+                <KeyedProperty property="x"><KeyFrameDouble value="-112.5" frame="0" interpolationType="linear"/><KeyFrameDouble value="-3712.5" frame="16" interpolationType="hold"/><KeyFrameDouble value="-112.5" frame="17" interpolationType="linear"/><KeyFrameDouble value="-1462.5" frame="23" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="-330" frame="0"/><KeyFrameDouble value="-660" frame="17"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation fps="12" quantize="true" duration="12" name="RS_maskdown" id="0:904">
+            <KeyedObject objectId="0:832"><KeyedProperty property="activeComponentId"><KeyFrameId value="0:844"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:844">
+                <KeyedProperty property="x"><KeyFrameDouble value="-112.5" frame="0" interpolationType="linear"/><KeyFrameDouble value="-2587.5" frame="11" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation fps="12" quantize="true" duration="38" name="RS_joy" id="0:905">
+            <KeyedObject objectId="0:832"><KeyedProperty property="activeComponentId"><KeyFrameId value="0:845"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:845">
+                <KeyedProperty property="x"><KeyFrameDouble value="-112.5" frame="0" interpolationType="linear"/><KeyFrameDouble value="-3712.5" frame="16" interpolationType="hold"/><KeyFrameDouble value="-112.5" frame="17" interpolationType="linear"/><KeyFrameDouble value="-3712.5" frame="33" interpolationType="hold"/><KeyFrameDouble value="-112.5" frame="34" interpolationType="linear"/><KeyFrameDouble value="-787.5" frame="37" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="-330" frame="0"/><KeyFrameDouble value="-660" frame="17"/><KeyFrameDouble value="-990" frame="34"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation fps="12" quantize="true" duration="21" name="RS_no" id="0:906">
+            <KeyedObject objectId="0:832"><KeyedProperty property="activeComponentId"><KeyFrameId value="0:846"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:846">
+                <KeyedProperty property="x"><KeyFrameDouble value="-112.5" frame="0" interpolationType="linear"/><KeyFrameDouble value="-3712.5" frame="16" interpolationType="hold"/><KeyFrameDouble value="-112.5" frame="17" interpolationType="linear"/><KeyFrameDouble value="-787.5" frame="20" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="-330" frame="0"/><KeyFrameDouble value="-660" frame="17"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <LinearAnimation fps="12" quantize="true" loopValue="loop" duration="24" name="AS_idle" id="0:910">
+            <KeyedObject objectId="0:835"><KeyedProperty property="activeComponentId"><KeyFrameId value="0:850"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:850">
+                <KeyedProperty property="x"><KeyFrameDouble value="-106.5" frame="0" interpolationType="linear"/><KeyFrameDouble value="-3727.5" frame="17" interpolationType="hold"/><KeyFrameDouble value="-106.5" frame="18" interpolationType="linear"/><KeyFrameDouble value="-1171.5" frame="23" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="-230" frame="0"/><KeyFrameDouble value="-460" frame="18"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:872"><KeyedProperty property="activeComponentId"><KeyFrameId value="0:873"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:873">
+                <KeyedProperty property="x"><KeyFrameDouble value="-157" frame="0" interpolationType="linear"/><KeyFrameDouble value="-3611" frame="11" interpolationType="hold"/><KeyFrameDouble value="-157" frame="12" interpolationType="linear"/><KeyFrameDouble value="-3611" frame="23" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="-300" frame="0"/><KeyFrameDouble value="-600" frame="12"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:838"><KeyedProperty property="activeComponentId"><KeyFrameId value="0:855"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:855">
+                <KeyedProperty property="x"><KeyFrameDouble value="-126" frame="0" interpolationType="linear"/><KeyFrameDouble value="-3654" frame="14" interpolationType="hold"/><KeyFrameDouble value="-126" frame="15" interpolationType="linear"/><KeyFrameDouble value="-2142" frame="23" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="-230" frame="0"/><KeyFrameDouble value="-460" frame="15"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation fps="12" quantize="true" loopValue="loop" duration="24" name="AS_curious" id="0:911">
+            <KeyedObject objectId="0:835"><KeyedProperty property="activeComponentId"><KeyFrameId value="0:851"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:851">
+                <KeyedProperty property="x"><KeyFrameDouble value="-106.5" frame="0" interpolationType="linear"/><KeyFrameDouble value="-2662.5" frame="12" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:872"><KeyedProperty property="activeComponentId"><KeyFrameId value="0:874"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:874">
+                <KeyedProperty property="x"><KeyFrameDouble value="-157" frame="0" interpolationType="linear"/><KeyFrameDouble value="-3611" frame="11" interpolationType="hold"/><KeyFrameDouble value="-157" frame="12" interpolationType="linear"/><KeyFrameDouble value="-3611" frame="23" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="-300" frame="0"/><KeyFrameDouble value="-600" frame="12"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:838"><KeyedProperty property="activeComponentId"><KeyFrameId value="0:856"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:856">
+                <KeyedProperty property="x"><KeyFrameDouble value="-126" frame="0" interpolationType="linear"/><KeyFrameDouble value="-3654" frame="14" interpolationType="hold"/><KeyFrameDouble value="-126" frame="15" interpolationType="linear"/><KeyFrameDouble value="-2142" frame="23" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="-230" frame="0"/><KeyFrameDouble value="-460" frame="15"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation fps="12" quantize="true" loopValue="loop" duration="24" name="AS_excited" id="0:912">
+            <KeyedObject objectId="0:835"><KeyedProperty property="activeComponentId"><KeyFrameId value="0:852"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:852">
+                <KeyedProperty property="x"><KeyFrameDouble value="-106.5" frame="0" interpolationType="linear"/><KeyFrameDouble value="-3727.5" frame="17" interpolationType="hold"/><KeyFrameDouble value="-106.5" frame="18" interpolationType="linear"/><KeyFrameDouble value="-532.5" frame="20" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="-230" frame="0"/><KeyFrameDouble value="-460" frame="18"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:872"><KeyedProperty property="activeComponentId"><KeyFrameId value="0:875"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:875">
+                <KeyedProperty property="x"><KeyFrameDouble value="-157" frame="0" interpolationType="linear"/><KeyFrameDouble value="-3611" frame="11" interpolationType="hold"/><KeyFrameDouble value="-157" frame="12" interpolationType="linear"/><KeyFrameDouble value="-3611" frame="23" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="-300" frame="0"/><KeyFrameDouble value="-600" frame="12"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:838"><KeyedProperty property="activeComponentId"><KeyFrameId value="0:857"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:857">
+                <KeyedProperty property="x"><KeyFrameDouble value="-126" frame="0" interpolationType="linear"/><KeyFrameDouble value="-3654" frame="14" interpolationType="hold"/><KeyFrameDouble value="-126" frame="15" interpolationType="linear"/><KeyFrameDouble value="-1386" frame="20" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="-230" frame="0"/><KeyFrameDouble value="-460" frame="15"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation fps="12" quantize="true" loopValue="loop" duration="18" name="AS_exit" id="0:913">
+            <KeyedObject objectId="0:835"><KeyedProperty property="activeComponentId"><KeyFrameId value="0:866"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:863">
+                <KeyedProperty property="x"><KeyFrameDouble value="-91" frame="0" interpolationType="linear"/><KeyFrameDouble value="-2457" frame="13" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:872"><KeyedProperty property="activeComponentId"><KeyFrameId value="0:886"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:865">
+                <KeyedProperty property="x"><KeyFrameDouble value="-108" frame="0" interpolationType="linear"/><KeyFrameDouble value="-3564" frame="16" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:838"><KeyedProperty property="activeComponentId"><KeyFrameId value="0:868"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:864">
+                <KeyedProperty property="x"><KeyFrameDouble value="-90.5" frame="0" interpolationType="linear"/><KeyFrameDouble value="-3167.5" frame="17" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation fps="12" quantize="true" duration="24" name="AS_pounce" id="0:914">
+            <KeyedObject objectId="0:835"><KeyedProperty property="activeComponentId"><KeyFrameId value="0:854"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:854">
+                <KeyedProperty property="x"><KeyFrameDouble value="-106.5" frame="0" interpolationType="linear"/><KeyFrameDouble value="-2875.5" frame="13" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:872"><KeyedProperty property="activeComponentId"><KeyFrameId value="0:877"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:877">
+                <KeyedProperty property="x"><KeyFrameDouble value="-157" frame="0" interpolationType="linear"/><KeyFrameDouble value="-3611" frame="11" interpolationType="hold"/><KeyFrameDouble value="-157" frame="12" interpolationType="linear"/><KeyFrameDouble value="-3611" frame="23" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="-300" frame="0"/><KeyFrameDouble value="-600" frame="12"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:838"><KeyedProperty property="activeComponentId"><KeyFrameId value="0:859"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:859">
+                <KeyedProperty property="x"><KeyFrameDouble value="-126" frame="0" interpolationType="linear"/><KeyFrameDouble value="-3654" frame="14" interpolationType="hold"/><KeyFrameDouble value="-126" frame="15" interpolationType="linear"/><KeyFrameDouble value="-2142" frame="23" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="-230" frame="0"/><KeyFrameDouble value="-460" frame="15"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation fps="12" quantize="true" loopValue="loop" duration="18" name="AS_return" id="0:915">
+            <KeyedObject objectId="0:835"><KeyedProperty property="activeComponentId"><KeyFrameId value="0:853"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:853">
+                <KeyedProperty property="x"><KeyFrameDouble value="-106.5" frame="0" interpolationType="linear"/><KeyFrameDouble value="-2875.5" frame="13" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:872"><KeyedProperty property="activeComponentId"><KeyFrameId value="0:878"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:878">
+                <KeyedProperty property="x"><KeyFrameDouble value="-157" frame="0" interpolationType="linear"/><KeyFrameDouble value="-3611" frame="11" interpolationType="hold"/><KeyFrameDouble value="-157" frame="12" interpolationType="linear"/><KeyFrameDouble value="-1727" frame="17" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="-300" frame="0"/><KeyFrameDouble value="-600" frame="12"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:838"><KeyedProperty property="activeComponentId"><KeyFrameId value="0:860"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:860">
+                <KeyedProperty property="x"><KeyFrameDouble value="-126" frame="0" interpolationType="linear"/><KeyFrameDouble value="-3654" frame="14" interpolationType="hold"/><KeyFrameDouble value="-126" frame="15" interpolationType="linear"/><KeyFrameDouble value="-378" frame="16" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="-230" frame="0"/><KeyFrameDouble value="-460" frame="15"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <!-- ================= Background walkers ================= -->
+        <LinearAnimation fps="12" quantize="true" loopValue="loop" duration="17" name="WalkFoxCycle" id="0:960">
+            <KeyedObject objectId="0:954">
+                <KeyedProperty property="x"><KeyFrameDouble value="-112.5" frame="0" interpolationType="linear"/><KeyFrameDouble value="-3712.5" frame="16" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation fps="12" quantize="true" loopValue="loop" duration="18" name="WalkDeerCycle" id="0:961">
+            <KeyedObject objectId="0:958">
+                <KeyedProperty property="x"><KeyFrameDouble value="-85.5" frame="0" interpolationType="linear"/><KeyFrameDouble value="-2992.5" frame="17" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="loop" duration="1800" name="WalkerPaths" id="0:962">
+            <KeyedObject objectId="0:951">
+                <KeyedProperty property="x"><KeyFrameDouble value="-250" frame="0" interpolationType="linear"/><KeyFrameDouble value="1850" frame="900" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:955">
+                <KeyedProperty property="x"><KeyFrameDouble value="1850" frame="0" interpolationType="hold"/><KeyFrameDouble value="1850" frame="840" interpolationType="linear"/><KeyFrameDouble value="-250" frame="1800" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation fps="12" quantize="true" duration="21" name="AS_panic" id="0:916">
+            <KeyedObject objectId="0:835"><KeyedProperty property="activeComponentId"><KeyFrameId value="0:888"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:888">
+                <KeyedProperty property="x"><KeyFrameDouble value="-106.5" frame="0" interpolationType="linear"/><KeyFrameDouble value="-2023.5" frame="9" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="-230" frame="0"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:872"><KeyedProperty property="activeComponentId"><KeyFrameId value="0:890"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:890">
+                <KeyedProperty property="x"><KeyFrameDouble value="-157" frame="0" interpolationType="linear"/><KeyFrameDouble value="-3611" frame="11" interpolationType="hold"/><KeyFrameDouble value="-157" frame="12" interpolationType="linear"/><KeyFrameDouble value="-785" frame="14" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="-300" frame="0"/><KeyFrameDouble value="-600" frame="12"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:838"><KeyedProperty property="activeComponentId"><KeyFrameId value="0:889"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="0:889">
+                <KeyedProperty property="x"><KeyFrameDouble value="-126" frame="0" interpolationType="linear"/><KeyFrameDouble value="-3654" frame="14" interpolationType="hold"/><KeyFrameDouble value="-126" frame="15" interpolationType="linear"/><KeyFrameDouble value="-1386" frame="20" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble value="-230" frame="0"/><KeyFrameDouble value="-460" frame="15"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <!-- Asset-panel entries that make each art artboard nestable -->
+    <ComponentAsset artboardId="0:405" name="bear"/>
+    <ComponentAsset artboardId="0:406" name="bird"/>
+    <ComponentAsset artboardId="0:407" name="cloud"/>
+    <ComponentAsset artboardId="0:408" name="forest_front"/>
+    <ComponentAsset artboardId="0:409" name="forest_hills"/>
+    <ComponentAsset artboardId="0:410" name="forest_sky"/>
+    <ComponentAsset artboardId="0:411" name="forest_trees"/>
+    <ComponentAsset artboardId="0:412" name="fox"/>
+    <ComponentAsset artboardId="0:413" name="jungle_back"/>
+    <ComponentAsset artboardId="0:414" name="jungle_front"/>
+    <ComponentAsset artboardId="0:415" name="jungle_mid"/>
+    <ComponentAsset artboardId="0:416" name="monkey"/>
+    <ComponentAsset artboardId="0:417" name="night_front"/>
+    <ComponentAsset artboardId="0:418" name="night_sky"/>
+    <ComponentAsset artboardId="0:419" name="night_trees"/>
+    <ComponentAsset artboardId="0:420" name="robot_arm"/>
+    <ComponentAsset artboardId="0:421" name="robot_arm_inhaler"/>
+    <ComponentAsset artboardId="0:422" name="robot_head"/>
+    <ComponentAsset artboardId="0:423" name="robot_torso"/>
+    <ComponentAsset artboardId="0:424" name="sun"/>
+    <!-- 3D characters pre-rendered from the Quaternius FBX packs (CC0) into sprite sheets -->
+    <ImageAsset file="sprites/robot_idle.webp" name="robot_idle" id="0:800"/>
+    <ImageAsset file="sprites/robot_wave.webp" name="robot_wave" id="0:801"/>
+    <ImageAsset file="sprites/robot_maskup.webp" name="robot_maskup" id="0:802"/>
+    <ImageAsset file="sprites/robot_maskhold.webp" name="robot_maskhold" id="0:803"/>
+    <ImageAsset file="sprites/robot_maskdown.webp" name="robot_maskdown" id="0:804"/>
+    <ImageAsset file="sprites/robot_joy.webp" name="robot_joy" id="0:805"/>
+    <ImageAsset file="sprites/robot_no.webp" name="robot_no" id="0:806"/>
+    <ImageAsset file="sprites/panda_idle.webp" name="panda_idle" id="0:810"/>
+    <ImageAsset file="sprites/panda_curious.webp" name="panda_curious" id="0:811"/>
+    <ImageAsset file="sprites/panda_excited.webp" name="panda_excited" id="0:812"/>
+    <ImageAsset file="sprites/panda_walk.webp" name="panda_walk" id="0:813"/>
+    <ImageAsset file="sprites/panda_pounce.webp" name="panda_pounce" id="0:814"/>
+    <ImageAsset file="sprites/fox_idle.webp" name="fox_idle" id="0:815"/>
+    <ImageAsset file="sprites/fox_curious.webp" name="fox_curious" id="0:816"/>
+    <ImageAsset file="sprites/fox_excited.webp" name="fox_excited" id="0:817"/>
+    <ImageAsset file="sprites/fox_gallop.webp" name="fox_gallop" id="0:818"/>
+    <ImageAsset file="sprites/fox_pounce.webp" name="fox_pounce" id="0:819"/>
+    <ImageAsset file="sprites/fox_walk.webp" name="fox_walk" id="0:820"/>
+    <ImageAsset file="sprites/deer_idle.webp" name="deer_idle" id="0:821"/>
+    <ImageAsset file="sprites/deer_curious.webp" name="deer_curious" id="0:822"/>
+    <ImageAsset file="sprites/deer_excited.webp" name="deer_excited" id="0:823"/>
+    <ImageAsset file="sprites/deer_gallop.webp" name="deer_gallop" id="0:824"/>
+    <ImageAsset file="sprites/deer_pounce.webp" name="deer_pounce" id="0:825"/>
+    <ImageAsset file="sprites/deer_walk.webp" name="deer_walk" id="0:826"/>
+    <!-- 3D backgrounds rendered in Blender from the Quaternius Stylized Nature MegaKit (CC0) -->
+    <ImageAsset file="bg3d/forest_sky.webp" name="forest_sky3d" id="0:990"/>
+    <ImageAsset file="bg3d/forest_far.webp" name="forest_far3d" id="0:991"/>
+    <ImageAsset file="bg3d/forest_mid.webp" name="forest_mid3d" id="0:992"/>
+    <ImageAsset file="bg3d/forest_ground.webp" name="forest_ground3d" id="0:993"/>
+    <ImageAsset file="bg3d/jungle_sky.webp" name="jungle_sky3d" id="0:994"/>
+    <ImageAsset file="bg3d/jungle_far.webp" name="jungle_far3d" id="0:995"/>
+    <ImageAsset file="bg3d/jungle_mid.webp" name="jungle_mid3d" id="0:996"/>
+    <ImageAsset file="bg3d/jungle_ground.webp" name="jungle_ground3d" id="0:997"/>
+    <ImageAsset file="bg3d/night_sky.webp" name="night_sky3d" id="0:998"/>
+    <ImageAsset file="bg3d/night_far.webp" name="night_far3d" id="0:999"/>
+    <ImageAsset file="bg3d/night_mid.webp" name="night_mid3d" id="0:1000"/>
+    <ImageAsset file="bg3d/night_ground.webp" name="night_ground3d" id="0:1001"/>
+    <ImageAsset file="sprites/walker_fox.webp" name="walker_fox" id="0:827"/>
+    <ImageAsset file="sprites/walker_deer.webp" name="walker_deer" id="0:828"/>
+    <ImageAsset file="bg3d/forest_front.webp" name="forest_front3d" id="0:1002"/>
+    <ImageAsset file="bg3d/jungle_front.webp" name="jungle_front3d" id="0:1003"/>
+    <ImageAsset file="bg3d/night_front.webp" name="night_front3d" id="0:1004"/>
+    <ImageAsset file="sprites/panda_runaway.webp" name="panda_runaway" id="0:807"/>
+    <ImageAsset file="sprites/fox_runaway.webp" name="fox_runaway" id="0:808"/>
+    <ImageAsset file="sprites/deer_runaway.webp" name="deer_runaway" id="0:809"/>
+    <ImageAsset file="sprites/panda_hit.webp" name="panda_hit" id="0:1005"/>
+    <ImageAsset file="sprites/fox_hit.webp" name="fox_hit" id="0:1006"/>
+    <ImageAsset file="sprites/deer_hit.webp" name="deer_hit" id="0:1007"/>
+    <ImageAsset file="bg3d/forest_plane.webp" name="forest_plane3d" id="0:1080"/>
+    <ImageAsset file="bg3d/jungle_plane.webp" name="jungle_plane3d" id="0:1081"/>
+    <ImageAsset file="bg3d/night_plane.webp" name="night_plane3d" id="0:1082"/>
+</Rive>

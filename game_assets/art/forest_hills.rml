@@ -1,0 +1,435 @@
+<Rive version="1" kind="fragment">
+    <Artboard isComponent="true" x="1800" y="1370" width="1600" height="500" name="forest_hills" id="0:409">
+        <Shape x="800" y="427.1" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-800" y="72.9"/>
+                <CubicDetachedVertex x="-800" y="-47.1" outRotation="-0.11189" outDistance="179.12"/>
+                <CubicDetachedVertex x="-267" y="-46.1" inRotation="-3.02557" inDistance="178.534" outRotation="-0.134023" outDistance="179.611"/>
+                <CubicDetachedVertex x="267" y="-44.1" inRotation="-3.00022" inDistance="179.794" outRotation="-0.17853" outDistance="180.197"/>
+                <CubicDetachedVertex x="800" y="-60.1" inRotation="-3.02231" inDistance="179.274"/>
+                <StraightVertex x="800" y="72.9"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <LinearGradient startX="-800" startY="-72.9" endX="-800" endY="72.9" name="Gradient">
+                    <GradientStop colorValue="FF5FAE5C" position="0"/>
+                    <GradientStop colorValue="FF86C46F" position="1"/>
+                </LinearGradient>
+            </Fill>
+        </Shape>
+        <Shape x="800" y="382.579" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-800" y="117.421"/>
+                <CubicDetachedVertex x="-800" y="-82.5785" outRotation="-0.336675" outDistance="141.264"/>
+                <CubicDetachedVertex x="-400" y="-66.5785" inRotation="-2.73549" inDistance="145.137" outRotation="-0.211776" outDistance="136.38"/>
+                <CubicDetachedVertex x="0" y="-97.5785" inRotation="-3.08166" inDistance="133.573" outRotation="-0.240267" outDistance="137.277"/>
+                <CubicDetachedVertex x="400" y="-74.5785" inRotation="-2.79604" inDistance="141.71" outRotation="-0.309703" outDistance="139.994"/>
+                <CubicDetachedVertex x="800" y="-89.5785" inRotation="-2.90133" inDistance="137.277"/>
+                <StraightVertex x="800" y="117.421"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <LinearGradient startX="-800" startY="-117.421" endX="-800" endY="117.421" name="Gradient">
+                    <GradientStop colorValue="FF8BC48A" position="0"/>
+                    <GradientStop colorValue="FFB9DDA8" position="1"/>
+                </LinearGradient>
+            </Fill>
+        </Shape>
+        <Shape x="1228" y="278" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="52"/>
+                <StraightVertex x="0" y="-52"/>
+                <StraightVertex x="22" y="52"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1056" y="292.5" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="37.5"/>
+                <StraightVertex x="0" y="-37.5"/>
+                <StraightVertex x="22" y="37.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1044" y="278" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="52"/>
+                <StraightVertex x="0" y="-52"/>
+                <StraightVertex x="22" y="52"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1225" y="277" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="53"/>
+                <StraightVertex x="0" y="-53"/>
+                <StraightVertex x="22" y="53"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="643" y="296" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="34"/>
+                <StraightVertex x="0" y="-34"/>
+                <StraightVertex x="22" y="34"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1394" y="299" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="31"/>
+                <StraightVertex x="0" y="-31"/>
+                <StraightVertex x="22" y="31"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="886" y="289" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="41"/>
+                <StraightVertex x="0" y="-41"/>
+                <StraightVertex x="22" y="41"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1047" y="275.5" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="54.5"/>
+                <StraightVertex x="0" y="-54.5"/>
+                <StraightVertex x="22" y="54.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1499" y="282.5" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="47.5"/>
+                <StraightVertex x="0" y="-47.5"/>
+                <StraightVertex x="22" y="47.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1543" y="294.5" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="35.5"/>
+                <StraightVertex x="0" y="-35.5"/>
+                <StraightVertex x="22" y="35.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="629" y="301.5" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="28.5"/>
+                <StraightVertex x="0" y="-28.5"/>
+                <StraightVertex x="22" y="28.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1504" y="277.5" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="52.5"/>
+                <StraightVertex x="0" y="-52.5"/>
+                <StraightVertex x="22" y="52.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="402" y="285" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="45"/>
+                <StraightVertex x="0" y="-45"/>
+                <StraightVertex x="22" y="45"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1337" y="302" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="28"/>
+                <StraightVertex x="0" y="-28"/>
+                <StraightVertex x="22" y="28"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1161" y="275.5" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="54.5"/>
+                <StraightVertex x="0" y="-54.5"/>
+                <StraightVertex x="22" y="54.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="66" y="292" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="38"/>
+                <StraightVertex x="0" y="-38"/>
+                <StraightVertex x="22" y="38"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="615" y="275.5" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="54.5"/>
+                <StraightVertex x="0" y="-54.5"/>
+                <StraightVertex x="22" y="54.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="963" y="275" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="55"/>
+                <StraightVertex x="0" y="-55"/>
+                <StraightVertex x="22" y="55"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="470" y="281" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="49"/>
+                <StraightVertex x="0" y="-49"/>
+                <StraightVertex x="22" y="49"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="494" y="283.5" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="46.5"/>
+                <StraightVertex x="0" y="-46.5"/>
+                <StraightVertex x="22" y="46.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="499" y="294" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="36"/>
+                <StraightVertex x="0" y="-36"/>
+                <StraightVertex x="22" y="36"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1037" y="287.5" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="42.5"/>
+                <StraightVertex x="0" y="-42.5"/>
+                <StraightVertex x="22" y="42.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="918" y="275" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="55"/>
+                <StraightVertex x="0" y="-55"/>
+                <StraightVertex x="22" y="55"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1102" y="298" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="32"/>
+                <StraightVertex x="0" y="-32"/>
+                <StraightVertex x="22" y="32"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1508" y="304.5" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="25.5"/>
+                <StraightVertex x="0" y="-25.5"/>
+                <StraightVertex x="22" y="25.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="465" y="291.5" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="38.5"/>
+                <StraightVertex x="0" y="-38.5"/>
+                <StraightVertex x="22" y="38.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="802" y="283.5" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="46.5"/>
+                <StraightVertex x="0" y="-46.5"/>
+                <StraightVertex x="22" y="46.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="40" y="275" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="55"/>
+                <StraightVertex x="0" y="-55"/>
+                <StraightVertex x="22" y="55"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1352" y="288" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="42"/>
+                <StraightVertex x="0" y="-42"/>
+                <StraightVertex x="22" y="42"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="67" y="304.5" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="25.5"/>
+                <StraightVertex x="0" y="-25.5"/>
+                <StraightVertex x="22" y="25.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="672" y="304.5" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="25.5"/>
+                <StraightVertex x="0" y="-25.5"/>
+                <StraightVertex x="22" y="25.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="231" y="276.5" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="53.5"/>
+                <StraightVertex x="0" y="-53.5"/>
+                <StraightVertex x="22" y="53.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="490" y="286.5" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="43.5"/>
+                <StraightVertex x="0" y="-43.5"/>
+                <StraightVertex x="22" y="43.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1499" y="279.5" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="50.5"/>
+                <StraightVertex x="0" y="-50.5"/>
+                <StraightVertex x="22" y="50.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="934" y="296.5" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="33.5"/>
+                <StraightVertex x="0" y="-33.5"/>
+                <StraightVertex x="22" y="33.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="26" y="283" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="47"/>
+                <StraightVertex x="0" y="-47"/>
+                <StraightVertex x="22" y="47"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="1266" y="281" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="49"/>
+                <StraightVertex x="0" y="-49"/>
+                <StraightVertex x="22" y="49"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="820" y="291.5" opacity="0.8" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-22" y="38.5"/>
+                <StraightVertex x="0" y="-38.5"/>
+                <StraightVertex x="22" y="38.5"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <SolidColor colorValue="FF6E9F8A" name="Color"/>
+            </Fill>
+        </Shape>
+        <Shape x="800" y="319.697" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <StraightVertex x="-800" y="180.303"/>
+                <CubicDetachedVertex x="-800" y="-119.697" outRotation="-0.364239" outDistance="114.156"/>
+                <CubicDetachedVertex x="-480" y="-94.6968" inRotation="-2.6484" inDistance="121.099" outRotation="-0.739678" outDistance="144.401"/>
+                <CubicDetachedVertex x="-160" y="-137.697" inRotation="-2.56962" inDistance="126.858" outRotation="-0.453598" outDistance="118.667"/>
+                <CubicDetachedVertex x="160" y="-123.697" inRotation="-2.61976" inDistance="123.043" outRotation="-0.589444" outDistance="128.321"/>
+                <CubicDetachedVertex x="480" y="-98.6968" inRotation="-2.45179" inDistance="138.281" outRotation="-0.453598" outDistance="118.667"/>
+                <CubicDetachedVertex x="800" y="-153.697" inRotation="-2.99882" inDistance="107.763"/>
+                <StraightVertex x="800" y="180.303"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <LinearGradient startX="-800" startY="-180.303" endX="-800" endY="180.303" name="Gradient">
+                    <GradientStop colorValue="FF9CC6D9" position="0"/>
+                    <GradientStop colorValue="FFC9E4EE" position="1"/>
+                </LinearGradient>
+            </Fill>
+        </Shape>
+    </Artboard>
+</Rive>

@@ -1,0 +1,43 @@
+<Rive version="1" kind="fragment">
+    <Artboard isComponent="true" x="1800" y="710" width="420" height="200" name="cloud" id="0:407">
+        <Shape x="146" y="61" name="path">
+            <PointsPath name="Path">
+                <CubicDetachedVertex x="-26" y="13" outRotation="-0.832982" outDistance="19.8214"/>
+                <CubicDetachedVertex x="26" y="-13" inRotation="3.01724" inDistance="21.4993"/>
+            </PointsPath>
+            <Stroke thickness="8" cap="round" name="Stroke">
+                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+            </Stroke>
+        </Shape>
+        <Shape x="230" y="168.769" opacity="0.6" name="path">
+            <PointsPath name="Path">
+                <CubicDetachedVertex x="-150" y="-0.769226" outRotation="0.197395" outDistance="47.5909"/>
+                <CubicDetachedVertex x="10" y="1.23077" inRotation="3.00904" inDistance="60.531" outRotation="0.14889" outDistance="53.93"/>
+                <CubicDetachedVertex x="150" y="-6.76923" inRotation="2.81984" inDistance="42.1637"/>
+            </PointsPath>
+            <Stroke thickness="6" cap="round" name="Stroke">
+                <SolidColor colorValue="FFB9D0E3" name="Color"/>
+            </Stroke>
+        </Shape>
+        <Shape x="209.958" y="93.3548" name="path">
+            <PointsPath isClosed="true" name="Path">
+                <CubicDetachedVertex x="-149.958" y="76.6452" outRotation="3.14159" outDistance="30.6667"/>
+                <CubicDetachedVertex x="-193.958" y="40.6452" inRotation="1.62629" inDistance="24.037" outRotation="-1.46014" outDistance="24.1477"/>
+                <CubicDetachedVertex x="-147.958" y="8.64516" inRotation="-3.04664" inDistance="28.1267" outRotation="-1.47584" outDistance="28.1267"/>
+                <CubicDetachedVertex x="-97.9583" y="-35.3548" inRotation="3.09814" inDistance="30.6956" outRotation="-0.994421" outDistance="31.805"/>
+                <CubicDetachedVertex x="-17.9583" y="-67.3548" inRotation="-2.99451" inDistance="36.3929" outRotation="-0.499347" outDistance="33.4132"/>
+                <CubicDetachedVertex x="66.0417" y="-53.3548" inRotation="-2.38183" inDistance="36.7816" outRotation="-0.110657" outDistance="36.2215"/>
+                <CubicDetachedVertex x="134.042" y="-9.35484" inRotation="-1.84381" inDistance="34.6154" outRotation="0.0344692" outDistance="38.6896"/>
+                <CubicDetachedVertex x="194.042" y="38.6452" inRotation="-1.61425" inDistance="30.6956" outRotation="1.5708" outDistance="25.3333"/>
+                <CubicDetachedVertex x="146.042" y="76.6452" inRotation="0" inDistance="32"/>
+            </PointsPath>
+            <Fill name="Fill">
+                <LinearGradient startX="-194.042" startY="-76.6452" endX="-194.042" endY="76.6452" name="Gradient">
+                    <GradientStop colorValue="FFFFFFFF" position="0"/>
+                    <GradientStop colorValue="FFF3F8FC" position="0.7"/>
+                    <GradientStop colorValue="FFCFE0EE" position="1"/>
+                </LinearGradient>
+            </Fill>
+        </Shape>
+    </Artboard>
+</Rive>

@@ -1,0 +1,9 @@
+﻿usage: rive samples [flags]
+
+  (no flags)      pick a sample and copy it into a new
+                  directory; where no picker can draw,
+                  every sample with a description
+  --path          the samples directory on disk
+
+Copy one without the picker:
+  cp -R "$(rive samples --path)/rml_triangle" myproject

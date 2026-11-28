@@ -1,0 +1,34 @@
+ImageAsset  (typeKey 105)
+extends DrawableAsset > FileAsset > Asset
+
+own properties:
+  samplerFilter                      uint8        key 1073    = bilinear
+      Default sampling filter for this image. 0=bilinear, 1=nearest.
+      accepts: bilinear (0), nearest (1)
+  samplerWrapX                       uint8        key 1074    = clamp
+      Default horizontal wrap for this image. 0=clamp, 1=repeat, 2=mirror.
+      accepts: clamp (0), repeat (1), mirror (2)
+  samplerWrapY                       uint8        key 1075    = clamp
+      Default vertical wrap for this image. 0=clamp, 1=repeat, 2=mirror.
+      accepts: clamp (0), repeat (1), mirror (2)
+
+inherited from DrawableAsset:
+  height                             double       key 207     = 0
+      Height of the original asset uploaded
+  width                              double       key 208     = 0
+      Width of the original asset uploaded
+
+inherited from FileAsset:
+  assetId                            uint         key 204     = 0
+      Id of the asset as stored on the backend
+  cdnUuid                            Bytes        key 359
+      The cdn uuid if it exists
+  cdnBaseUrl                         String       key 362     = 'https://public.rive.app/cdn/uuid'
+      Set the base url of our cdn.
+
+inherited from Asset:
+  name                               String       key 203
+      Name of the asset
+
+9 properties.  A = animatable, B = bindable, D = derived (computed, not authored -- bind to it, do not set it).
+Editor-only properties are hidden; --all shows them.
